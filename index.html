@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GABUT.GG — 50 Mini-Games Portal Gen Z</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        wave: {
+                            coral: '#E65C3C',
+                            tangerine: '#F38A53',
+                            apricot: '#F5B882',
+                            mist: '#E1E8EE',
+                            cerulean: '#5B9BC0',
+                            ocean: '#3B78A1',
+                            navy: '#162B4D',
+                            deep: '#0F1E36'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #162B4D;
+            background-color: #162B4D;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Full-Screen Layered Organic Wave Wallpaper */
+        .wallpaper-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: linear-gradient(180deg, #E86240 0%, #F3965B 26%, #E1E8EE 50%, #528EB5 74%, #142744 100%);
+        }
+
+        /* Frosted Acrylic UI */
+        .acrylic-pill {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 10px 30px -8px rgba(22, 43, 77, 0.18);
+        }
+
+        .acrylic-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 28px -10px rgba(22, 43, 77, 0.2);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.22s ease;
+        }
+
+        .acrylic-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 20px 36px -12px rgba(22, 43, 77, 0.32), 0 0 0 2px rgba(230, 92, 60, 0.45);
+        }
+
+        .acrylic-dark {
+            background: rgba(22, 43, 77, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* Auto-scrolling Trending Strip */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 38s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(22, 43, 77, 0.15);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(22, 43, 77, 0.45);
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E65C3C;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Canvas & DOM Game Stage */
+        #game-canvas {
+            background-color: #162B4D;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 24px 48px -12px rgba(15, 30, 54, 0.6);
+            touch-action: none;
+            display: block;
+            margin: 0 auto;
+        }
+
+        #dom-game-stage {
+            width: 100%;
+            max-width: 480px;
+            min-height: 460px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 24px 48px -12px rgba(15, 30, 54, 0.5);
+        }
+    </style>
+</head>
+<body class="selection:bg-wave-coral selection:text-white">
+
+    <!-- FULL-SCREEN LAYERED ORGANIC WAVE WALLPAPER -->
+    <div class="wallpaper-layer" aria-hidden="true">
+        <svg viewBox="0 0 1440 1600" preserveAspectRatio="none" class="w-full h-full">
+            <defs>
+                <linearGradient id="grad-top-apricot" x1="0" y1="0" x2="1" y2="0.4">
+                    <stop offset="0%" stop-color="#F7C28E"/>
+                    <stop offset="100%" stop-color="#F29B5E"/>
+                </linearGradient>
+                <linearGradient id="grad-coral-main" x1="0" y1="0" x2="1" y2="0.6">
+                    <stop offset="0%" stop-color="#ED6442"/>
+                    <stop offset="65%" stop-color="#E24E34"/>
+                    <stop offset="100%" stop-color="#C83E2B"/>
+                </linearGradient>
+                <linearGradient id="grad-tangerine-mid" x1="0" y1="0" x2="1" y2="0.5">
+                    <stop offset="0%" stop-color="#F3844B"/>
+                    <stop offset="100%" stop-color="#EB6B3B"/>
+                </linearGradient>
+                <linearGradient id="grad-apricot-soft" x1="0" y1="0" x2="1" y2="0.4">
+                    <stop offset="0%" stop-color="#F6BE88"/>
+                    <stop offset="100%" stop-color="#F39F60"/>
+                </linearGradient>
+                <linearGradient id="grad-mist-wave" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E3EAF0"/>
+                    <stop offset="100%" stop-color="#B9D2E3"/>
+                </linearGradient>
+                <linearGradient id="grad-cerulean" x1="0" y1="0" x2="1" y2="0.8">
+                    <stop offset="0%" stop-color="#538EB5"/>
+                    <stop offset="100%" stop-color="#69A6CB"/>
+                </linearGradient>
+                <linearGradient id="grad-ocean-deep" x1="0" y1="0" x2="1" y2="0.8">
+                    <stop offset="0%" stop-color="#35688E"/>
+                    <stop offset="100%" stop-color="#275072"/>
+                </linearGradient>
+                <linearGradient id="grad-navy-base" x1="0" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#1E3A5F"/>
+                    <stop offset="60%" stop-color="#152946"/>
+                    <stop offset="100%" stop-color="#0E1C33"/>
+                </linearGradient>
+            </defs>
+
+            <rect width="1440" height="1600" fill="url(#grad-top-apricot)"/>
+            <path d="M220,0 C520,140 820,120 1150,70 C1300,50 1380,80 1440,110 L1440,320 L0,320 L0,0 Z" fill="#F4A266" opacity="0.85"/>
+            <path d="M0,0 L240,0 C540,180 860,260 1220,190 C1340,165 1400,175 1440,195 L1440,560 L0,560 Z" fill="url(#grad-coral-main)"/>
+            <path d="M0,255 C340,165 650,280 940,440 C1160,560 1320,560 1440,515 L1440,780 L0,780 Z" fill="url(#grad-tangerine-mid)"/>
+            <path d="M0,310 C320,235 610,365 890,560 C1130,725 1310,745 1440,705 L1440,980 L0,980 Z" fill="url(#grad-apricot-soft)"/>
+            <path d="M0,490 C360,360 660,510 960,740 C1180,905 1330,940 1440,925 L1440,1220 L0,1220 Z" fill="url(#grad-mist-wave)"/>
+            <path d="M0,745 C350,675 640,860 940,1080 C1160,1240 1320,1275 1440,1255 L1440,1450 L0,1450 Z" fill="url(#grad-cerulean)"/>
+            <path d="M0,955 C360,910 660,1110 960,1315 C1180,1460 1330,1490 1440,1475 L1440,1600 L0,1600 Z" fill="url(#grad-ocean-deep)"/>
+            <path d="M0,1010 C380,990 680,1220 990,1445 C1180,1580 1330,1600 1440,1600 L0,1600 Z" fill="url(#grad-navy-base)"/>
+        </svg>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING PILL NAVBAR                                                  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-3 z-40 px-3 sm:px-6">
+        <div class="max-w-7xl mx-auto acrylic-pill rounded-full px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
+            <!-- Brand -->
+            <a href="#" onclick="resetLobby(event)" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-wave-coral to-wave-tangerine flex items-center justify-center text-white shadow-md group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-gamepad text-base sm:text-lg"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-wave-navy">
+                        GABUT<span class="text-wave-coral">.GG</span>
+                    </span>
+                    <span class="hidden lg:inline-block px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-wave-navy text-white rounded-full">
+                        50 GAMES
+                    </span>
+                </div>
+            </a>
+
+            <!-- Live Search Bar -->
+            <div class="flex-1 max-w-md mx-1 sm:mx-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-wave-navy/50 text-xs sm:text-sm"></i>
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Cari dari 50 mini-game seru..."
+                        class="w-full bg-white/80 hover:bg-white focus:bg-white border border-wave-navy/15 focus:border-wave-coral rounded-full py-1.5 sm:py-2 pl-9 pr-4 text-xs sm:text-sm text-wave-navy placeholder-wave-navy/50 font-medium focus:outline-none focus:ring-2 focus:ring-wave-coral/25 transition-all"
+                    >
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- Auth / Account Pill Button -->
+                <button
+                    id="auth-nav-btn"
+                    onclick="openAuthModal()"
+                    class="px-3 sm:px-3.5 py-2 rounded-full bg-white/90 hover:bg-white border border-wave-navy/15 text-wave-navy font-display font-bold text-xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-sm"
+                    title="Masuk atau Buat Akun Player"
+                >
+                    <i id="auth-nav-icon" class="fa-solid fa-user-plus text-wave-coral"></i>
+                    <span id="auth-nav-label">Login / Daftar</span>
+                </button>
+
+                <button
+                    onclick="openRandomGame()"
+                    class="px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-wave-coral to-wave-tangerine hover:brightness-105 text-white font-display font-bold text-xs shadow-md shadow-wave-coral/25 flex items-center gap-1.5 transition active:scale-95 cursor-pointer"
+                    title="Gacha Mainkan Game Acak"
+                >
+                    <i class="fa-solid fa-dice"></i>
+                    <span class="hidden sm:inline">Gacha Game</span>
+                </button>
+
+                <div class="hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-wave-navy text-white text-xs font-bold shadow-sm" title="Total Rekor Skor">
+                    <i class="fa-solid fa-crown text-wave-apricot"></i>
+                    <span id="global-total-score">0</span>
+                </div>
+
+                <button
+                    onclick="toggleSound()"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-white border border-wave-navy/10 flex items-center justify-center text-wave-navy transition active:scale-90 cursor-pointer"
+                    title="Toggle Suara"
+                    aria-label="Suara"
+                >
+                    <i id="sound-icon" class="fa-solid fa-volume-high text-xs sm:text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- PLAYER ACCOUNT / LOGIN & REGISTER MODAL                               -->
+    <!-- ===================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-wave-deep/85 backdrop-blur-lg flex items-center justify-center p-4">
+        <div class="w-full max-w-md acrylic-card rounded-3xl p-5 sm:p-6 text-wave-navy relative shadow-2xl border-2 border-white">
+            <button
+                onclick="closeAuthModal()"
+                class="w-9 h-9 rounded-full bg-wave-navy/10 hover:bg-wave-coral hover:text-white flex items-center justify-center text-wave-navy transition cursor-pointer absolute top-4 right-4"
+                aria-label="Tutup"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Logged-In Profile View -->
+            <div id="auth-profile-view" class="hidden space-y-4">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wave-ocean/15 text-wave-ocean text-[11px] font-extrabold">
+                    <i class="fa-solid fa-shield-check"></i> AKUN PLAYER AKTIF
+                </div>
+                <div class="flex items-center gap-3.5 bg-white/80 rounded-2xl p-4 border border-wave-navy/10">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-wave-coral to-wave-tangerine text-white font-display font-extrabold text-2xl flex items-center justify-center shadow">
+                        <span id="profile-avatar-letter">P</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-[11px] font-bold text-wave-navy/60">Username Kamu</div>
+                        <div id="profile-username-display" class="font-display font-extrabold text-xl text-wave-navy truncate">@player</div>
+                        <div class="text-xs font-bold text-wave-coral mt-0.5">
+                            Total Rekor: <span id="profile-total-score">0</span> pts
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button
+                        onclick="logoutPlayer()"
+                        class="flex-1 py-3 rounded-2xl bg-wave-navy hover:bg-wave-ocean text-white font-display font-bold text-xs sm:text-sm cursor-pointer transition active:scale-95"
+                    >
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar Akun
+                    </button>
+                    <button
+                        onclick="closeAuthModal()"
+                        class="px-5 py-3 rounded-2xl bg-white hover:bg-wave-mist border border-wave-navy/15 text-wave-navy font-display font-bold text-xs sm:text-sm cursor-pointer transition"
+                    >
+                        Lanjut Main
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login / Register Form View -->
+            <div id="auth-form-view">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wave-coral/15 text-wave-coral text-[11px] font-extrabold mb-2">
+                    <i class="fa-solid fa-id-badge"></i> PROFIL GABUT.GG
+                </div>
+                <h2 class="font-display font-extrabold text-2xl text-wave-navy mb-1">
+                    Akun Player Kamu
+                </h2>
+                <p class="text-xs text-wave-navy/70 mb-4">
+                    Buat username & password sendiri untuk menyimpan profil serta rekor skormu.
+                </p>
+
+                <!-- Mode Tabs -->
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-wave-navy/10 mb-4">
+                    <button
+                        id="tab-register-btn"
+                        type="button"
+                        onclick="switchAuthTab('register')"
+                        class="py-2 rounded-xl font-display font-extrabold text-xs bg-wave-navy text-white shadow cursor-pointer transition"
+                    >
+                        Buat Akun Baru
+                    </button>
+                    <button
+                        id="tab-login-btn"
+                        type="button"
+                        onclick="switchAuthTab('login')"
+                        class="py-2 rounded-xl font-display font-extrabold text-xs text-wave-navy hover:bg-white/60 cursor-pointer transition"
+                    >
+                        Sudah Punya Akun
+                    </button>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-extrabold text-wave-navy mb-1">
+                            Username <span class="text-wave-coral">*</span>
+                        </label>
+                        <input
+                            id="auth-username"
+                            type="text"
+                            required
+                            minlength="3"
+                            maxlength="20"
+                            placeholder="Contoh: senja_gamer01"
+                            class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-wave-navy/20 focus:border-wave-coral text-sm font-semibold text-wave-navy focus:outline-none"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-wave-navy mb-1">
+                            Password <span class="text-wave-coral">*</span>
+                        </label>
+                        <div class="relative">
+                            <input
+                                id="auth-password"
+                                type="password"
+                                required
+                                minlength="4"
+                                maxlength="32"
+                                placeholder="Minimal 4 karakter"
+                                class="w-full px-4 py-2.5 pr-11 rounded-2xl bg-white/90 border border-wave-navy/20 focus:border-wave-coral text-sm font-semibold text-wave-navy focus:outline-none"
+                            />
+                            <button
+                                type="button"
+                                onclick="toggleAuthPasswordVisibility()"
+                                class="w-8 h-8 rounded-full hover:bg-wave-navy/10 flex items-center justify-center text-wave-navy/70 absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer"
+                                aria-label="Lihat atau sembunyikan password"
+                            >
+                                <i id="auth-pass-eye" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="auth-error-msg" class="hidden text-xs font-extrabold text-wave-coral bg-wave-coral/10 px-3 py-2 rounded-xl"></p>
+
+                    <button
+                        id="auth-submit-btn"
+                        type="submit"
+                        class="w-full py-3 rounded-2xl bg-gradient-to-r from-wave-coral to-wave-tangerine hover:brightness-105 text-white font-display font-extrabold text-sm shadow-lg shadow-wave-coral/25 cursor-pointer transition active:scale-95"
+                    >
+                        Daftar & Masuk Sekarang
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN LOBBY CONTENT                                                    -->
+    <!-- ===================================================================== -->
+    <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-16 space-y-6">
+        <!-- Auto-Scrolling Trending Strip -->
+        <section class="acrylic-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-wave-coral text-white text-[11px] font-extrabold uppercase tracking-wider">
+                        <i class="fa-solid fa-fire mr-1"></i> Lagi Ramai Banget
+                    </span>
+                    <h2 class="font-display font-extrabold text-base sm:text-lg text-wave-navy">
+                        Game Populer Bergulir Otomatis
+                    </h2>
+                </div>
+                <div class="text-xs font-extrabold text-wave-ocean bg-white/80 px-3 py-1 rounded-full border border-wave-navy/10">
+                    <i class="fa-solid fa-users mr-1 text-wave-coral"></i>
+                    <span id="trending-total-sim">0</span> main (Simulasi • Dummy)
+                </div>
+            </div>
+
+            <div class="marquee-wrapper overflow-hidden rounded-2xl">
+                <div id="trending-marquee-track" class="marquee-track gap-3"></div>
+            </div>
+        </section>
+
+        <!-- Category Filter Pills -->
+        <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-container"></section>
+
+        <!-- Mabar 2-Player Spotlight Section -->
+        <section id="mabar-spotlight-section" class="acrylic-card rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-wave-navy text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-user-group mr-1 text-wave-apricot"></i> Mode Mabar 2 Pemain
+                    </span>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-wave-navy">
+                        Ajak Teman Main Bareng di 1 Layar
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-wave-coral bg-white/85 px-3 py-1 rounded-full border border-wave-navy/10">
+                        <span id="mabar-sim-count">0</span> sedang mabar
+                    </span>
+                    <button
+                        onclick="selectCategory('Mabar')"
+                        class="px-3.5 py-1.5 rounded-full bg-wave-navy hover:bg-wave-coral text-white text-xs font-extrabold cursor-pointer transition"
+                    >
+                        Lihat Semua Mabar
+                    </button>
+                </div>
+            </div>
+            <div id="mabar-quick-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </section>
+
+        <!-- All 50 Mini-Games Grid -->
+        <section class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 acrylic-pill rounded-2xl px-4 py-3">
+                <div class="flex items-center gap-2.5">
+                    <h1 class="font-display font-extrabold text-lg sm:text-xl text-wave-navy">
+                        Koleksi 50 Mini-Game
+                    </h1>
+                    <span id="game-count-label" class="text-xs font-bold text-wave-navy/70"></span>
+                </div>
+                <button
+                    onclick="resetAllScores()"
+                    class="px-3 py-1.5 rounded-full bg-white/85 hover:bg-wave-coral hover:text-white text-wave-navy text-xs font-extrabold border border-wave-navy/10 transition cursor-pointer"
+                >
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset Rekor
+                </button>
+            </div>
+
+            <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4"></div>
+
+            <div id="empty-state" class="hidden acrylic-card rounded-3xl p-10 text-center space-y-3">
+                <div class="text-4xl">🌊</div>
+                <h3 class="font-display font-extrabold text-xl text-wave-navy">Game tidak ditemukan</h3>
+                <p class="text-xs sm:text-sm text-wave-navy/70">Coba kata kunci lain atau pilih kategori Semua.</p>
+                <button
+                    onclick="resetLobby()"
+                    class="px-5 py-2.5 rounded-full bg-wave-coral text-white font-display font-bold text-xs cursor-pointer"
+                >
+                    Tampilkan Semua 50 Game
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- GAME ARENA MODAL                                                      -->
+    <!-- ===================================================================== -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden bg-wave-deep/90 backdrop-blur-xl flex flex-col">
+        <!-- Top Arena HUD -->
+        <div class="max-w-3xl w-full mx-auto px-3 sm:px-6 pt-3 pb-2 flex items-center justify-between gap-2 text-white">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button
+                    onclick="closeGameModal()"
+                    class="w-9 h-9 rounded-full bg-white/15 hover:bg-wave-coral flex items-center justify-center transition cursor-pointer shrink-0"
+                    title="Kembali ke Lobby"
+                >
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="min-w-0">
+                    <h2 id="modal-game-title" class="font-display font-extrabold text-sm sm:text-base truncate">Judul Game</h2>
+                    <div class="text-[10px] text-wave-apricot font-bold">
+                        <i class="fa-solid fa-user-group mr-1"></i><span id="modal-sim-players">0</span> main (Simulasi)
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold">
+                    Skor: <span id="hud-current-score" class="text-wave-apricot">0</span>
+                </div>
+                <div class="hidden sm:flex px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold items-center gap-1">
+                    <i class="fa-solid fa-crown text-wave-apricot"></i>
+                    <span id="hud-best-score">0</span>
+                </div>
+                <button
+                    onclick="togglePauseGame()"
+                    class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer"
+                    title="Jeda / Lanjutkan (P)"
+                >
+                    <i id="hud-pause-icon" class="fa-solid fa-pause text-xs"></i>
+                </button>
+                <button
+                    onclick="startActiveGame()"
+                    class="w-9 h-9 rounded-full bg-white/15 hover:bg-wave-tangerine flex items-center justify-center transition cursor-pointer"
+                    title="Mulai Ulang"
+                >
+                    <i class="fa-solid fa-rotate-right text-xs"></i>
+                </button>
+                <button
+                    onclick="toggleSound()"
+                    class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer"
+                    title="Suara"
+                >
+                    <i id="modal-sound-icon" class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Game Stage -->
+        <div class="flex-1 flex flex-col items-center justify-center px-3 py-1 relative">
+            <canvas id="game-canvas" width="480" height="500"></canvas>
+            <div id="dom-game-stage" class="hidden p-4 flex-col justify-between"></div>
+
+            <!-- Mobile D-Pad for Snake & 2048 -->
+            <div id="mobile-dpad" class="hidden grid-cols-3 gap-2 mt-3 w-40 select-none">
+                <div></div>
+                <button onpointerdown="handleTouchDir('UP')" class="py-2.5 rounded-xl bg-white/20 active:bg-wave-coral text-white font-bold cursor-pointer">▲</button>
+                <div></div>
+                <button onpointerdown="handleTouchDir('LEFT')" class="py-2.5 rounded-xl bg-white/20 active:bg-wave-coral text-white font-bold cursor-pointer">◀</button>
+                <button onpointerdown="handleTouchDir('DOWN')" class="py-2.5 rounded-xl bg-white/20 active:bg-wave-coral text-white font-bold cursor-pointer">▼</button>
+                <button onpointerdown="handleTouchDir('RIGHT')" class="py-2.5 rounded-xl bg-white/20 active:bg-wave-coral text-white font-bold cursor-pointer">▶</button>
+            </div>
+
+            <!-- Mobile Left/Right Controls -->
+            <div id="mobile-lr-controls" class="hidden grid-cols-2 gap-3 mt-3 w-full max-w-xs select-none">
+                <button
+                    onpointerdown="lrInput.left = true"
+                    onpointerup="lrInput.left = false"
+                    onpointerleave="lrInput.left = false"
+                    class="py-3 rounded-2xl bg-white/20 active:bg-wave-coral text-white font-display font-extrabold text-sm cursor-pointer"
+                >
+                    ◀ KIRI
+                </button>
+                <button
+                    onpointerdown="lrInput.right = true"
+                    onpointerup="lrInput.right = false"
+                    onpointerleave="lrInput.right = false"
+                    class="py-3 rounded-2xl bg-white/20 active:bg-wave-coral text-white font-display font-extrabold text-sm cursor-pointer"
+                >
+                    KANAN ▶
+                </button>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div id="pause-overlay" class="hidden fixed inset-0 z-20 bg-wave-deep/80 backdrop-blur-md flex items-center justify-center p-4">
+                <div class="acrylic-card rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
+                    <div class="font-display font-extrabold text-2xl text-wave-navy">GAME DIJEDA</div>
+                    <p class="text-xs text-wave-navy/70">Istirahat sebentar, lalu lanjutkan permainannya.</p>
+                    <button
+                        onclick="togglePauseGame()"
+                        class="w-full py-3 rounded-2xl bg-wave-coral text-white font-display font-extrabold text-sm cursor-pointer"
+                    >
+                        LANJUTKAN MAIN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Start / Game Over Overlay -->
+            <div id="game-overlay" class="fixed inset-0 z-10 bg-wave-deep/75 backdrop-blur-md flex items-center justify-center p-4">
+                <div class="acrylic-card rounded-3xl p-6 max-w-sm w-full text-center space-y-3.5 border-2 border-white">
+                    <span id="overlay-badge" class="inline-block px-3 py-1 rounded-full bg-wave-coral/15 text-wave-coral text-[11px] font-extrabold uppercase">
+                        ARCADE
+                    </span>
+                    <h3 id="overlay-title" class="font-display font-extrabold text-2xl text-wave-navy">Judul Game</h3>
+                    <p id="overlay-desc" class="text-xs sm:text-sm text-wave-navy/75 leading-relaxed">Deskripsi game</p>
+
+                    <div id="overlay-final-score-box" class="hidden bg-wave-navy text-white rounded-2xl py-3 px-4">
+                        <div class="text-[10px] uppercase tracking-wider text-wave-apricot font-bold">Skor Kamu</div>
+                        <div id="overlay-final-score" class="font-display font-extrabold text-3xl">0</div>
+                        <div id="overlay-new-record" class="hidden text-[11px] font-extrabold text-emerald-300 mt-0.5">
+                            ★ REKOR TERBARU! ★
+                        </div>
+                    </div>
+
+                    <button
+                        onclick="startActiveGame()"
+                        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-wave-coral to-wave-tangerine hover:brightness-105 text-white font-display font-extrabold text-sm shadow-lg shadow-wave-coral/25 cursor-pointer transition active:scale-95"
+                    >
+                        <i class="fa-solid fa-play mr-1.5"></i>
+                        <span id="overlay-btn-text">GAS MAIN!</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls Hint -->
+        <div class="max-w-3xl w-full mx-auto px-4 py-2 text-center text-[11px] font-semibold text-white/75">
+            <span id="game-controls-hint">Kontrol permainan</span>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="px-5 py-3 rounded-full bg-wave-navy text-white border border-white/20 shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-sparkles text-wave-apricot"></i>
+            <span id="toast-text">Notifikasi</span>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. WEB AUDIO SYNTHESIZER
+           ========================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.09, vol = 0.075, slideTo = null) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        const sfx = {
+            click: () => playTone(560, 'sine', 0.06, 0.07, 760),
+            score: () => {
+                playTone(587.33, 'sine', 0.07, 0.08);
+                setTimeout(() => playTone(880, 'sine', 0.11, 0.08), 55);
+            },
+            jump: () => playTone(310, 'sine', 0.1, 0.075, 540),
+            hit: () => playTone(210, 'triangle', 0.08, 0.07, 120),
+            bomb: () => playTone(150, 'sawtooth', 0.2, 0.085, 55),
+            gameOver: () => {
+                playTone(290, 'triangle', 0.13, 0.08, 210);
+                setTimeout(() => playTone(195, 'triangle', 0.2, 0.08, 120), 125);
+            },
+            win: () => {
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                    setTimeout(() => playTone(f, 'triangle', 0.13, 0.08), i * 70);
+                });
+            },
+            simon: (idx) => {
+                const notes = [329.63, 440, 554.37, 659.25];
+                playTone(notes[idx % 4], 'sine', 0.22, 0.095);
+            }
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            ['sound-icon', 'modal-sound-icon'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = soundEnabled ? 'fa-solid fa-volume-high text-xs sm:text-sm' : 'fa-solid fa-volume-xmark opacity-50 text-xs sm:text-sm';
+            });
+            if (soundEnabled) { sfx.click(); showToast('Suara aktif 🔊'); }
+            else showToast('Suara dimatikan 🔇');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = msg;
+            t.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2200);
+        }
+
+        /* ==========================================================================
+           2. VIVID "WOW" MULTI-LAYERED SVG ICON BUILDER FOR ALL 50 MINI-GAMES
+           ========================================================================== */
+        function makeWowSvg(emoji, accentA, accentB, tagText, badgeIcon = 'fa-bolt') {
+            return `
+                <div class="relative w-full h-full flex items-center justify-center select-none">
+                    <!-- Glowing Aura Discs -->
+                    <div class="absolute w-20 h-20 rounded-full blur-md opacity-60 group-hover:scale-125 transition-transform duration-300" style="background: radial-gradient(circle, ${accentA}, transparent 70%);"></div>
+                    <svg viewBox="0 0 160 100" class="w-36 h-24 relative z-10 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]">
+                        <defs>
+                            <linearGradient id="wowGrad-${emoji.codePointAt(0)}" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="${accentA}"/>
+                                <stop offset="100%" stop-color="${accentB}"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Layered Sticker Backing -->
+                        <rect x="34" y="14" width="92" height="72" rx="22" fill="url(#wowGrad-${emoji.codePointAt(0)})" opacity="0.28" stroke="${accentA}" stroke-width="2"/>
+                        <circle cx="42" cy="24" r="5" fill="${accentA}" opacity="0.9"/>
+                        <circle cx="118" cy="76" r="6" fill="${accentB}" opacity="0.85"/>
+                        <path d="M22 72 Q30 62 38 72" stroke="${accentA}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <path d="M122 28 L128 22 M128 28 L122 22" stroke="#F5B882" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Main Crisp Emoji Focal Point -->
+                        <text x="80" y="61" text-anchor="middle" font-size="44" dominant-baseline="middle">${emoji}</text>
+                        <!-- Bottom Sticker Pill -->
+                        <rect x="44" y="76" width="72" height="17" rx="8.5" fill="#0F1E36" stroke="${accentA}" stroke-width="1.5"/>
+                        <text x="80" y="87.5" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" letter-spacing="0.8">${tagText}</text>
+                    </svg>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           3. 50 MINI-GAMES CATALOG (ALL 50 GENUINELY PLAYABLE)
+           ========================================================================== */
+        const GAMES_DATA = [
+            // --- ORIGINAL 20 GAMES (UPGRADED WITH WOW ICONS) ---
+            { id: 'snake', title: 'Sunset Snake', category: 'Arcade', trending: true,
+              desc: 'Kendalikan ular coral memakan orb energi di lautan biru malam. Jangan tabrak dinding!',
+              hint: 'Panah / WASD • HP: Swipe atau D-Pad',
+              svg: makeWowSvg('🐍', '#E65C3C', '#F38A53', 'CORAL VIPER') },
+            { id: 'flappy', title: 'Wave Flappy', category: 'Arcade', trending: true,
+              desc: 'Terbangkan pesawat kertas melewati pilar ombak coral tanpa menabrak.',
+              hint: 'Klik / Tap atau Spasi untuk terbang',
+              svg: makeWowSvg('✈️', '#F5B882', '#E65C3C', 'WAVE FLIGHT') },
+            { id: 'brick', title: 'Coral Brick Breaker', category: 'Arcade', trending: false,
+              desc: 'Pantulkan bola mutiara untuk memecahkan balok sunset & kumpulkan kombo!',
+              hint: 'Panah / Mouse / Geser • HP: Tombol Kiri/Kanan',
+              svg: makeWowSvg('🧱', '#F38A53', '#5B9BC0', 'SMASH COMBO') },
+            { id: 'reflex', title: 'Reflex Pulse', category: 'Reflek', trending: true,
+              desc: 'Tunggu lingkaran berubah menjadi Coral, lalu tap secepat kilat!',
+              hint: 'Jangan tap saat biru! Tap begitu berubah Coral.',
+              svg: makeWowSvg('⚡', '#E65C3C', '#F5B882', 'SPEED TAP') },
+            { id: 'whack', title: 'Whack-a-Crab', category: 'Reflek', trending: false,
+              desc: 'Ketuk kepiting coral yang muncul di pantai dalam 40 detik, hindari bulu babi!',
+              hint: 'Tap Kepiting (+10), hindari Bulu Babi (-1 Nyawa)',
+              svg: makeWowSvg('🦀', '#E65C3C', '#F38A53', 'CRAB RUSH') },
+            { id: 'memory', title: 'Memory Flip', category: 'Puzzle', trending: false,
+              desc: 'Buka dan cocokkan 8 pasang kartu bertema pantai & senja secepat mungkin.',
+              hint: 'Tap 2 kartu untuk mencari pasangan yang sama',
+              svg: makeWowSvg('🃏', '#5B9BC0', '#F38A53', 'PAIR MATCH') },
+            { id: 'game2048', title: '2048 Sunset', category: 'Puzzle', trending: true,
+              desc: 'Geser ubin angka dan gabungkan kelipatan 2 menuju ubin puncak 2048!',
+              hint: 'Panah / WASD • HP: Swipe atau D-Pad',
+              svg: makeWowSvg('🔢', '#F38A53', '#E65C3C', 'MERGE 2048') },
+            { id: 'meteor', title: 'Meteor Dodge', category: 'Arcade', trending: false,
+              desc: 'Kemudikan kapal menghindari hujan meteor & kumpulkan bintang energi.',
+              hint: 'Panah / Mouse / Geser • HP: Tombol Kiri/Kanan',
+              svg: makeWowSvg('☄️', '#E65C3C', '#5B9BC0', 'STAR DODGE') },
+            { id: 'tictactoe', title: 'Tic-Tac-Toe AI', category: 'Puzzle', trending: false,
+              desc: 'Duel klasik X vs O melawan bot cerdas dengan skor kemenangan beruntun!',
+              hint: 'Pilih kotak kosong untuk menyusun 3 simbol sejajar',
+              svg: makeWowSvg('⭕', '#5B9BC0', '#E65C3C', 'VS BOT AI') },
+            { id: 'simon', title: 'Simon Wave', category: 'Reflek', trending: false,
+              desc: 'Perhatikan urutan cahaya & nada gelombang, lalu ulangi tanpa salah!',
+              hint: 'Tunggu urutan selesai, lalu tap warna sesuai giliran',
+              svg: makeWowSvg('🌈', '#F5B882', '#5B9BC0', 'MEMORY SEQ') },
+            { id: 'aim', title: 'Aim Trainer', category: 'Reflek', trending: true,
+              desc: 'Uji akurasi & kecepatan klik selama 30 detik pada target yang muncul acak.',
+              hint: 'Klik / Tap tepat pada target secepat mungkin!',
+              svg: makeWowSvg('🎯', '#E65C3C', '#F5B882', 'PRECISION') },
+            { id: 'math', title: 'Math Sprint', category: 'Puzzle', trending: false,
+              desc: 'Hitung cepat operasi matematika dalam 45 detik dan bangun kombo tinggi!',
+              hint: 'Pilih 1 dari 4 jawaban yang benar',
+              svg: makeWowSvg('🧮', '#5B9BC0', '#F38A53', 'BRAIN SPRINT') },
+            { id: 'dino', title: 'Dino Wave Runner', category: 'Arcade', trending: true,
+              desc: 'Lari tanpa henti di tepi pantai! Lompati batu karang coral di depanmu.',
+              hint: 'Klik / Tap atau Spasi / Panah Atas untuk lompat',
+              svg: makeWowSvg('🦖', '#F5B882', '#E65C3C', 'COAST RUN') },
+            { id: 'mines', title: 'Minesweeper Lite', category: 'Puzzle', trending: false,
+              desc: 'Buka semua petak aman di grid 8×8 tanpa memicu 10 ranjau laut.',
+              hint: 'Gunakan mode Gali atau Tandai Bendera (🚩)',
+              svg: makeWowSvg('💣', '#E65C3C', '#3B78A1', 'SAFE GRID') },
+            { id: 'colormatch', title: 'Color Match', category: 'Reflek', trending: false,
+              desc: 'Cocokkan arti kata warna dengan warna tintanya. Jawab SAMA atau BEDA!',
+              hint: 'Bandingkan teks kata dengan warna tintanya',
+              svg: makeWowSvg('🎨', '#F38A53', '#5B9BC0', 'STROOP TEST') },
+            { id: 'stack', title: 'Stack Tower', category: 'Arcade', trending: true,
+              desc: 'Tumpuk balok gelombang setinggi mungkin! Bagian meleset otomatis terpotong.',
+              hint: 'Klik / Tap atau Spasi saat balok sejajar',
+              svg: makeWowSvg('🏗️', '#E65C3C', '#F5B882', 'SKY TOWER') },
+            { id: 'typing', title: 'Typing Rush', category: 'Reflek', trending: false,
+              desc: 'Ketik kata-kata seru secepat mungkin sebelum waktu 40 detik habis!',
+              hint: 'Ketik kata yang muncul di kotak input',
+              svg: makeWowSvg('⌨️', '#5B9BC0', '#F38A53', 'FAST TYPE') },
+            { id: 'connect4', title: 'Connect Four AI', category: 'Puzzle', trending: false,
+              desc: 'Jatuhkan keping Coral ke papan 7×6 dan susun 4 berurutan melawan AI!',
+              hint: 'Tap kolom mana saja untuk menjatuhkan keping',
+              svg: makeWowSvg('🔴', '#E65C3C', '#F5B882', '4 IN A ROW') },
+            { id: 'bubble', title: 'Bubble Pop Zen', category: 'Santai', trending: true,
+              desc: 'Pecahkan gelembung mutiara & coral mengambang untuk relaksasi anti-stress.',
+              hint: 'Klik / Tap gelembung yang naik dengan santai',
+              svg: makeWowSvg('🫧', '#5B9BC0', '#F5B882', 'CHILL ZEN') },
+            { id: 'penalty', title: 'Penalty Kick', category: 'Arcade', trending: false,
+              desc: 'Arahkan tendangan ke sudut gawang dan kecoh kiper untuk cetak gol!',
+              hint: 'Klik / Tap area gawang untuk menendang bola',
+              svg: makeWowSvg('⚽', '#E65C3C', '#3B78A1', 'GOAL SHOOT') },
+
+            // --- MABAR 2-PLAYER GAMES (8 GAMES) ---
+            { id: 'mabar_pong', title: 'Mabar Pong Duel', category: 'Mabar', trending: true,
+              desc: 'Duel paddle 2 pemain di 1 layar! P1 (Atas) vs P2 (Bawah) adu pantulan bola.',
+              hint: 'P1: A/D atau Tap Kiri/Kanan Atas • P2: Panah Kiri/Kanan atau Tap Bawah',
+              svg: makeWowSvg('🏓', '#E65C3C', '#5B9BC0', '2P PONG DUEL') },
+            { id: 'mabar_sumo', title: 'Mabar Sumo Tap', category: 'Mabar', trending: true,
+              desc: 'Adu cepat tap! Dorong pembatas ke sisi lawan sebelum kehabisan waktu.',
+              hint: 'P1 Tap Kiri (atau Q) • P2 Tap Kanan (atau P)',
+              svg: makeWowSvg('🤼', '#F38A53', '#E65C3C', '2P TAP WAR') },
+            { id: 'mabar_reflex', title: 'Mabar Reflex Battle', category: 'Mabar', trending: false,
+              desc: 'Siapa paling cepat tap saat sinyal CORAL menyala? Adu refleks 2 orang!',
+              hint: 'P1 tekan F / Tap Kiri • P2 tekan J / Tap Kanan',
+              svg: makeWowSvg('⚔️', '#E65C3C', '#F5B882', '2P DUEL REFLEX') },
+            { id: 'mabar_ttt', title: 'Mabar Tic-Tac-Toe 2P', category: 'Mabar', trending: false,
+              desc: 'Main Tic-Tac-Toe bergantian 2 pemain langsung di satu layar HP atau laptop!',
+              hint: 'Giliran bergantian: Pemain 1 (X) vs Pemain 2 (O)',
+              svg: makeWowSvg('✖️', '#5B9BC0', '#E65C3C', 'PASS & PLAY') },
+            { id: 'mabar_c4', title: 'Mabar Connect 4 (2P)', category: 'Mabar', trending: false,
+              desc: 'Susun 4 keping berurutan secara bergantian 2 pemain di papan 7×6!',
+              hint: 'Tap kolom bergantian: Pemain 1 (Coral) & Pemain 2 (Apricot)',
+              svg: makeWowSvg('🟡', '#F5B882', '#3B78A1', '2P STRATEGY') },
+            { id: 'mabar_rps', title: 'Mabar Suit (RPS)', category: 'Mabar', trending: false,
+              desc: 'Batu Gunting Kertas 2 pemain dengan mode tutup pilihan agar tidak saling intip!',
+              hint: 'Pilih jurus rahasia lalu tekan "Buka Hasil!"',
+              svg: makeWowSvg('✌️', '#F38A53', '#5B9BC0', '2P SUIT SERU') },
+            { id: 'mabar_grid', title: 'Mabar Territory War', category: 'Mabar', trending: false,
+              desc: 'Perebutan petak 6×6 selama 25 detik! Tap sebanyak mungkin untuk warnamu.',
+              hint: 'P1 (Coral) & P2 (Ocean Blue) berebut kuasai petak',
+              svg: makeWowSvg('🗺️', '#E65C3C', '#3B78A1', '2P TERRITORY') },
+            { id: 'mabar_bomb', title: 'Mabar Hot Potato', category: 'Mabar', trending: false,
+              desc: 'Oper bom waktu ke lawan sebelum meledak! Siapa yang pegang saat habis kalah.',
+              hint: 'Tap tombol "OPER BOM!" secepatnya saat giliranmu',
+              svg: makeWowSvg('🧨', '#E65C3C', '#F38A53', '2P HOT BOMB') },
+
+            // --- 22 MORE PLAYABLE MINI-GAMES (ARCADE, SANTAI, REFLEK, PUZZLE) ---
+            { id: 'zen_garden', title: 'Zen Wave Garden', category: 'Santai', trending: true,
+              desc: 'Buat pola pasir & batu zen menenangkan sambil memetik nada pentatonik lembut.',
+              hint: 'Geser atau tap di atas pasir laut untuk membuat riak & nada',
+              svg: makeWowSvg('🪷', '#5B9BC0', '#E1E8EE', 'ZEN SAND') },
+            { id: 'breathe_flow', title: 'Sunset Breath', category: 'Santai', trending: false,
+              desc: 'Latihan napas santai mengikuti irama matahari terbenam agar pikiran rileks.',
+              hint: 'Ikuti lingkaran mengembang (Tarik Napas) & mengecil (Hembuskan)',
+              svg: makeWowSvg('🌅', '#F5B882', '#E65C3C', 'CALM BREATHE') },
+            { id: 'star_catcher', title: 'Starlight Catcher', category: 'Santai', trending: false,
+              desc: 'Tangkap bintang jatuh lembut di malam hari tanpa tekanan timer ketat.',
+              hint: 'Geser keranjang atau tap bintang jatuh untuk mengumpulkannya',
+              svg: makeWowSvg('🌟', '#F5B882', '#3B78A1', 'STAR CHILL') },
+            { id: 'cloud_drift', title: 'Cloud Drift', category: 'Santai', trending: false,
+              desc: 'Melayang santai melewati awan senja dan kumpulkan tetesan embun pagi.',
+              hint: 'Tap / Klik atau Spasi untuk mengambang lembut',
+              svg: makeWowSvg('☁️', '#E1E8EE', '#5B9BC0', 'SOFT DRIFT') },
+            { id: 'lantern_sky', title: 'Sky Lanterns', category: 'Santai', trending: false,
+              desc: 'Lepaskan lentera hangat ke langit senja dan kumpulkan cahaya harapan.',
+              hint: 'Tap lentera yang melayang untuk menyalakan cahayanya',
+              svg: makeWowSvg('🏮', '#F38A53', '#E65C3C', 'LANTERN GLOW') },
+            { id: 'tide_pool', title: 'Tide Pool Tap', category: 'Santai', trending: false,
+              desc: 'Sentuh kerang mutiara & ubur-ubur lembut di kolam pasang surut pantai.',
+              hint: 'Tap mutiara & ubur-ubur untuk efek riak damai',
+              svg: makeWowSvg('🐚', '#F5B882', '#5B9BC0', 'TIDAL CALM') },
+            { id: 'coin_dash', title: 'Coral Coin Dash', category: 'Arcade', trending: false,
+              desc: 'Kejar koin emas berputar di arena sambil menghindari rintangan merah.',
+              hint: 'Klik / Tap koin emas yang muncul sebelum menghilang!',
+              svg: makeWowSvg('🪙', '#F5B882', '#F38A53', 'COIN RUSH') },
+            { id: 'basket_hoop', title: 'Beach Hoop Shot', category: 'Arcade', trending: true,
+              desc: 'Arahkan bola basket pantai ke ring yang bergerak dan cetak skor beruntun!',
+              hint: 'Klik / Tap ke arah ring untuk menembakkan bola',
+              svg: makeWowSvg('🏀', '#E65C3C', '#F38A53', 'HOOP SHOT') },
+            { id: 'rocket_climb', title: 'Rocket Wave Climb', category: 'Arcade', trending: false,
+              desc: 'Tahan dorongan roket agar tetap melayang di zona aman tanpa jatuh atau mentok!',
+              hint: 'Tahan Klik / Tap / Spasi untuk naik, lepas untuk turun',
+              svg: makeWowSvg('🚀', '#E65C3C', '#5B9BC0', 'THRUST UP') },
+            { id: 'gem_rain', title: 'Gem Shower', category: 'Arcade', trending: false,
+              desc: 'Tangkap permata warna-warni yang turun, jangan sampai jatuh ke dasar!',
+              hint: 'Gerakkan wadah ke kiri/kanan (Mouse, Panah, atau Tombol)',
+              svg: makeWowSvg('💎', '#5B9BC0', '#F5B882', 'GEM CATCH') },
+            { id: 'speed_tap_10s', title: '10s Turbo Tap', category: 'Reflek', trending: true,
+              desc: 'Berapa banyak tap kilat yang bisa kamu hasilkan dalam 10 detik saja?',
+              hint: 'Tap tombol secepat mungkin sebelum waktu 10 detik habis!',
+              svg: makeWowSvg('🔥', '#E65C3C', '#F38A53', '10S TURBO') },
+            { id: 'odd_emoji', title: 'Find The Odd One', category: 'Reflek', trending: false,
+              desc: 'Temukan 1 emoji yang berbeda di antara kumpulan emoji yang mirip!',
+              hint: 'Tap emoji yang berbeda secepat mungkin sebelum waktu habis',
+              svg: makeWowSvg('🧐', '#F5B882', '#5B9BC0', 'SPOT ODD') },
+            { id: 'hi_lo_card', title: 'Higher or Lower', category: 'Reflek', trending: false,
+              desc: 'Tebak apakah angka kartu berikutnya LEBIH TINGGI atau LEBIH RENDAH!',
+              hint: 'Angka 1–13 • Pilih TINGGI atau RENDAH',
+              svg: makeWowSvg('🎴', '#E65C3C', '#3B78A1', 'HI / LO CARD') },
+            { id: 'target_shrink', title: 'Ring Snap', category: 'Reflek', trending: false,
+              desc: 'Tap tepat saat lingkaran luar menyatu pas dengan lingkaran tengah!',
+              hint: 'Tap saat cincin mengecil mendekati pusat',
+              svg: makeWowSvg('⭕', '#F38A53', '#E65C3C', 'TIMING SNAP') },
+            { id: 'word_unscramble', title: 'Word Scramble', category: 'Puzzle', trending: false,
+              desc: 'Susun huruf acak menjadi kata bahasa Indonesia yang tepat!',
+              hint: 'Tap huruf berurutan untuk menyusun kata',
+              svg: makeWowSvg('🔤', '#5B9BC0', '#E65C3C', 'WORD PUZZLE') },
+            { id: 'number_guess', title: 'Number Hunter', category: 'Puzzle', trending: false,
+              desc: 'Tebak angka rahasia 1–50 dengan petunjuk Terlalu Kecil atau Terlalu Besar!',
+              hint: 'Masukkan tebakanmu hingga ketemu angka rahasianya',
+              svg: makeWowSvg('🔍', '#F38A53', '#3B78A1', 'GUESS NUM') },
+            { id: 'lights_out', title: 'Lights Wave (3x3)', category: 'Puzzle', trending: false,
+              desc: 'Nyalakan semua lampu coral di papan 3×3! Menekan kotak akan membalik sekitar.',
+              hint: 'Tap kotak untuk membalik status nyala kotak & tetangganya',
+              svg: makeWowSvg('💡', '#F5B882', '#E65C3C', 'LIGHTS ON') },
+            { id: 'pair_sum_10', title: 'Sum To 10', category: 'Puzzle', trending: false,
+              desc: 'Pilih 2 angka yang jika dijumlahkan hasilnya tepat sama dengan 10!',
+              hint: 'Tap 2 ubin angka yang jumlahnya = 10',
+              svg: makeWowSvg('➕', '#5B9BC0', '#F38A53', 'SUM = 10') },
+            { id: 'pattern_next', title: 'Pattern Logic', category: 'Puzzle', trending: false,
+              desc: 'Lengkapi urutan pola simbol/angka logis yang paling tepat!',
+              hint: 'Amati pola berulang lalu pilih jawaban yang cocok',
+              svg: makeWowSvg('🧩', '#E65C3C', '#5B9BC0', 'LOGIC SEQ') },
+            { id: 'reaction_ladder', title: 'Reflex Ladder', category: 'Reflek', trending: false,
+              desc: 'Hentikan bar bergerak tepat di zona emas tengah untuk naik level!',
+              hint: 'Klik / Tap atau Spasi saat bar berada di tengah',
+              svg: makeWowSvg('📏', '#F5B882', '#E65C3C', 'GOLD ZONE') },
+            { id: 'wave_bounce', title: 'Wave Bounce', category: 'Arcade', trending: false,
+              desc: 'Jaga bola agar terus memantul di antara garis atas & bawah sambil kumpulkan poin!',
+              hint: 'Klik / Tap untuk membalik arah pantulan bola',
+              svg: makeWowSvg('🏐', '#5B9BC0', '#F38A53', 'BOUNCE PRO') },
+            { id: 'color_mix', title: 'Color Mix Master', category: 'Santai', trending: false,
+              desc: 'Campur & pecahkan bola warna harmonis dalam mode santai tanpa panik.',
+              hint: 'Tap bola warna apa saja untuk meraih poin relaksasi',
+              svg: makeWowSvg('🎐', '#F5B882', '#5B9BC0', 'HARMONY') }
+        ];
+
+        const CATEGORIES = ['Semua', 'Arcade', 'Santai', 'Reflek', 'Puzzle', 'Mabar'];
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+
+        /* ==========================================================================
+           4. SIMULATED PLAYER COUNTS ("Simulasi • Dummy") THAT FLUCTUATE UP & DOWN
+           ========================================================================== */
+        const playerCounts = {};
+        const playerBaseCounts = {};
+
+        function initSimulatedPlayers() {
+            GAMES_DATA.forEach((g, idx) => {
+                // Realistic hundreds-to-thousands ranges
+                const base = g.trending
+                    ? 1250 + ((idx * 173) % 2100)
+                    : g.category === 'Mabar'
+                    ? 620 + ((idx * 139) % 1450)
+                    : 340 + ((idx * 113) % 1300);
+                playerBaseCounts[g.id] = base;
+                playerCounts[g.id] = base;
+            });
+            refreshPlayerCountDisplays();
+        }
+
+        function tickSimulatedPlayers() {
+            GAMES_DATA.forEach(g => {
+                const curr = playerCounts[g.id];
+                const base = playerBaseCounts[g.id];
+                // Fluctuate up and down smoothly around base
+                const pullToBase = (base - curr) * 0.08;
+                const delta = Math.round((Math.random() - 0.48) * 42 + pullToBase);
+                playerCounts[g.id] = Math.max(120, curr + delta);
+            });
+            refreshPlayerCountDisplays();
+        }
+
+        function getCategorySimulatedTotal(cat) {
+            const list = cat === 'Semua' ? GAMES_DATA : GAMES_DATA.filter(g => g.category === cat);
+            return list.reduce((sum, g) => sum + (playerCounts[g.id] || 0), 0);
+        }
+
+        function formatNum(n) {
+            return Number(n || 0).toLocaleString('id-ID');
+        }
+
+        function refreshPlayerCountDisplays() {
+            // Trending total
+            const trendingSum = GAMES_DATA.filter(g => g.trending).reduce((s, g) => s + playerCounts[g.id], 0);
+            const trendEl = document.getElementById('trending-total-sim');
+            if (trendEl) trendEl.textContent = formatNum(trendingSum);
+
+            // Mabar spotlight total
+            const mabarEl = document.getElementById('mabar-sim-count');
+            if (mabarEl) mabarEl.textContent = formatNum(getCategorySimulatedTotal('Mabar'));
+
+            // Modal player count if open
+            if (activeGameId && playerCounts[activeGameId]) {
+                const mEl = document.getElementById('modal-sim-players');
+                if (mEl) mEl.textContent = formatNum(playerCounts[activeGameId]);
+            }
+
+            // Update card & category badges cleanly without full DOM rebuild if desired, or re-render
+            renderCategories();
+            renderTrendingMarquee();
+            renderMabarQuickGrid();
+            renderGamesGrid();
+        }
+
+        /* ==========================================================================
+           5. HIGH SCORES & LOBBY RENDERING
+           ========================================================================== */
+        const STORAGE_KEY = 'gabut_gg_50games_v1';
+        let highScores = {};
+        GAMES_DATA.forEach(g => highScores[g.id] = 0);
+
+        function loadScores() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) highScores = { ...highScores, ...JSON.parse(saved) };
+            } catch (e) {}
+            updateGlobalScoreUI();
+        }
+
+        function saveHighScore(gameId, score) {
+            if (score > (highScores[gameId] || 0)) {
+                highScores[gameId] = score;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(highScores)); } catch (e) {}
+                updateGlobalScoreUI();
+                renderGamesGrid();
+                return true;
+            }
+            return false;
+        }
+
+        function updateGlobalScoreUI() {
+            const total = Object.values(highScores).reduce((a, b) => a + b, 0);
+            const globalEl = document.getElementById('global-total-score');
+            if (globalEl) globalEl.textContent = formatNum(total);
+            const profScore = document.getElementById('profile-total-score');
+            if (profScore) profScore.textContent = formatNum(total);
+        }
+
+        /* ==========================================================================
+           PLAYER AUTH (CUSTOM USERNAME + PASSWORD IN LOCALSTORAGE)
+           ========================================================================== */
+        const USERS_STORAGE_KEY = 'gabut_gg_users_v1';
+        const SESSION_STORAGE_KEY = 'gabut_gg_session_v1';
+        let authMode = 'register'; // 'register' | 'login'
+        let currentUser = null;
+
+        function getUsersMap() {
+            try {
+                const raw = localStorage.getItem(USERS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveUsersMap(map) {
+            try {
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function loadPlayerSession() {
+            try {
+                const savedUser = localStorage.getItem(SESSION_STORAGE_KEY);
+                const users = getUsersMap();
+                if (savedUser && users[savedUser]) {
+                    currentUser = users[savedUser];
+                }
+            } catch (e) {}
+            updateAuthNavbarUI();
+        }
+
+        function updateAuthNavbarUI() {
+            const labelEl = document.getElementById('auth-nav-label');
+            const iconEl = document.getElementById('auth-nav-icon');
+            if (!labelEl || !iconEl) return;
+
+            if (currentUser && currentUser.username) {
+                labelEl.textContent = `@${currentUser.username}`;
+                iconEl.className = 'fa-solid fa-user-check text-wave-ocean';
+            } else {
+                labelEl.textContent = 'Login / Daftar';
+                iconEl.className = 'fa-solid fa-user-plus text-wave-coral';
+            }
+        }
+
+        function openAuthModal(preferredTab = null) {
+            sfx.click();
+            const errEl = document.getElementById('auth-error-msg');
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+
+            if (currentUser && currentUser.username) {
+                document.getElementById('auth-profile-view').classList.remove('hidden');
+                document.getElementById('auth-form-view').classList.add('hidden');
+                document.getElementById('profile-avatar-letter').textContent = currentUser.username.charAt(0).toUpperCase();
+                document.getElementById('profile-username-display').textContent = `@${currentUser.username}`;
+                updateGlobalScoreUI();
+            } else {
+                document.getElementById('auth-profile-view').classList.add('hidden');
+                document.getElementById('auth-form-view').classList.remove('hidden');
+                switchAuthTab(preferredTab || 'register');
+            }
+
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            sfx.click();
+            document.getElementById('auth-modal').classList.add('hidden');
+            if (!activeGameId) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const regBtn = document.getElementById('tab-register-btn');
+            const logBtn = document.getElementById('tab-login-btn');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const errEl = document.getElementById('auth-error-msg');
+
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+
+            if (mode === 'register') {
+                regBtn.className = 'py-2 rounded-xl font-display font-extrabold text-xs bg-wave-navy text-white shadow cursor-pointer transition';
+                logBtn.className = 'py-2 rounded-xl font-display font-extrabold text-xs text-wave-navy hover:bg-white/60 cursor-pointer transition';
+                submitBtn.textContent = 'Daftar & Masuk Sekarang';
+            } else {
+                logBtn.className = 'py-2 rounded-xl font-display font-extrabold text-xs bg-wave-navy text-white shadow cursor-pointer transition';
+                regBtn.className = 'py-2 rounded-xl font-display font-extrabold text-xs text-wave-navy hover:bg-white/60 cursor-pointer transition';
+                submitBtn.textContent = 'Masuk ke Akun';
+            }
+        }
+
+        function toggleAuthPasswordVisibility() {
+            const inp = document.getElementById('auth-password');
+            const eye = document.getElementById('auth-pass-eye');
+            if (!inp || !eye) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                eye.className = 'fa-solid fa-eye-slash text-xs';
+            } else {
+                inp.type = 'password';
+                eye.className = 'fa-solid fa-eye text-xs';
+            }
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const rawUser = document.getElementById('auth-username').value.trim();
+            const rawPass = document.getElementById('auth-password').value;
+            const errEl = document.getElementById('auth-error-msg');
+
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+
+            if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(rawUser)) {
+                errEl.textContent = 'Username 3–20 karakter (huruf, angka, _, ., -).';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (rawPass.length < 4) {
+                errEl.textContent = 'Password minimal 4 karakter.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            const key = rawUser.toLowerCase();
+            const users = getUsersMap();
+
+            if (authMode === 'register') {
+                if (users[key]) {
+                    errEl.textContent = `Username "${rawUser}" sudah dipakai. Coba username lain atau tab Masuk.`;
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                users[key] = {
+                    username: rawUser,
+                    password: rawPass,
+                    createdAt: Date.now()
+                };
+                saveUsersMap(users);
+                currentUser = users[key];
+                localStorage.setItem(SESSION_STORAGE_KEY, key);
+                updateAuthNavbarUI();
+                sfx.win();
+                closeAuthModal();
+                showToast(`Akun @${rawUser} berhasil dibuat! 🎉`);
+            } else {
+                const found = users[key];
+                if (!found || found.password !== rawPass) {
+                    errEl.textContent = 'Username atau password tidak cocok.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                currentUser = found;
+                localStorage.setItem(SESSION_STORAGE_KEY, key);
+                updateAuthNavbarUI();
+                sfx.score();
+                closeAuthModal();
+                showToast(`Selamat datang kembali, @${found.username}! 👋`);
+            }
+
+            document.getElementById('auth-form').reset();
+        }
+
+        function logoutPlayer() {
+            sfx.click();
+            currentUser = null;
+            try {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+            } catch (e) {}
+            updateAuthNavbarUI();
+            closeAuthModal();
+            showToast('Kamu sudah keluar dari akun.');
+        }
+
+        function resetAllScores() {
+            sfx.hit();
+            GAMES_DATA.forEach(g => highScores[g.id] = 0);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(highScores));
+            updateGlobalScoreUI();
+            renderGamesGrid();
+            showToast('Semua rekor di-reset! 🔄');
+        }
+
+        function renderTrendingMarquee() {
+            const track = document.getElementById('trending-marquee-track');
+            if (!track) return;
+            const trendingGames = GAMES_DATA.filter(g => g.trending);
+            const doubled = [...trendingGames, ...trendingGames];
+
+            track.innerHTML = doubled.map(g => `
+                <button
+                    onclick="openGameModal('${g.id}')"
+                    class="shrink-0 w-52 sm:w-56 bg-white/85 hover:bg-white border border-wave-navy/10 rounded-2xl p-2.5 flex items-center gap-3 text-left transition cursor-pointer shadow-sm group"
+                >
+                    <div class="w-14 h-14 rounded-xl bg-wave-navy flex items-center justify-center shrink-0 overflow-hidden">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">${g.title.split(' ')[0].length <= 2 ? g.title.split(' ')[0] : '🎮'}</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-display font-extrabold text-xs sm:text-sm text-wave-navy truncate group-hover:text-wave-coral transition">
+                            ${g.title}
+                        </div>
+                        <div class="text-[10px] font-bold text-wave-ocean truncate">
+                            ${g.category}
+                        </div>
+                        <div class="text-[10px] font-extrabold text-wave-coral mt-0.5 flex items-center gap-1">
+                            <i class="fa-solid fa-user-group text-[9px]"></i>
+                            <span>${formatNum(playerCounts[g.id])} main</span>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-container');
+            if (!container) return;
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                const simTotal = getCategorySimulatedTotal(cat);
+                return `
+                    <button
+                        onclick="selectCategory('${cat}')"
+                        class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 ${
+                            isActive
+                            ? 'bg-wave-navy text-white shadow-md'
+                            : 'acrylic-pill text-wave-navy hover:bg-white'
+                        }"
+                    >
+                        <span>${cat}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                            isActive ? 'bg-wave-coral text-white' : 'bg-wave-navy/10 text-wave-ocean'
+                        }" title="Angka pemain simulasi">
+                            ${formatNum(simTotal)}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMabarQuickGrid() {
+            const grid = document.getElementById('mabar-quick-grid');
+            const section = document.getElementById('mabar-spotlight-section');
+            if (!grid || !section) return;
+
+            if (activeCategory !== 'Semua' && activeCategory !== 'Mabar') {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+
+            const mabarTop = GAMES_DATA.filter(g => g.category === 'Mabar').slice(0, 4);
+            grid.innerHTML = mabarTop.map(g => `
+                <div onclick="openGameModal('${g.id}')" class="bg-white/80 hover:bg-white border border-wave-navy/10 rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition group">
+                    <div class="w-12 h-12 rounded-xl bg-wave-navy flex items-center justify-center shrink-0 overflow-hidden scale-90">
+                        ${g.svg}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-display font-extrabold text-xs sm:text-sm text-wave-navy truncate group-hover:text-wave-coral">${g.title}</div>
+                        <div class="text-[10px] font-bold text-wave-ocean">${formatNum(playerCounts[g.id])} sedang mabar</div>
+                    </div>
+                    <i class="fa-solid fa-play text-xs text-wave-coral group-hover:translate-x-0.5 transition-transform"></i>
+                </div>
+            `).join('');
+        }
+
+        function selectCategory(cat) {
+            sfx.click();
+            activeCategory = cat;
+            renderCategories();
+            renderMabarQuickGrid();
+            renderGamesGrid();
+        }
+
+        function getCategoryBadgeStyle(cat) {
+            const map = {
+                Arcade: 'bg-wave-coral/15 text-wave-coral',
+                Santai: 'bg-wave-cerulean/25 text-wave-ocean',
+                Reflek: 'bg-wave-tangerine/25 text-wave-coral',
+                Puzzle: 'bg-wave-ocean/15 text-wave-ocean',
+                Mabar: 'bg-wave-navy text-white'
+            };
+            return map[cat] || 'bg-wave-navy/10 text-wave-navy';
+        }
+
+        function renderGamesGrid() {
+            const grid = document.getElementById('games-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('game-count-label');
+            if (!grid || !emptyState || !countLabel) return;
+
+            const filtered = GAMES_DATA.filter(g => {
+                const matchCat = activeCategory === 'Semua' || g.category === activeCategory;
+                const q = searchQuery.toLowerCase();
+                const matchSearch = g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `Menampilkan ${filtered.length} dari ${GAMES_DATA.length} game`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(game => {
+                const best = highScores[game.id] || 0;
+                const players = playerCounts[game.id] || 500;
+                return `
+                    <article
+                        onclick="openGameModal('${game.id}')"
+                        class="acrylic-card rounded-3xl overflow-hidden flex flex-col cursor-pointer group"
+                    >
+                        <!-- Vivid WOW Icon Header -->
+                        <div class="h-36 relative bg-gradient-to-br from-wave-deep via-wave-navy to-[#1E3F6E] flex items-center justify-center p-2.5 overflow-hidden">
+                            <span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/95 text-wave-navy shadow-sm">
+                                ${game.category}
+                            </span>
+
+                            <div class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full bg-black/45 border border-white/15 flex items-center gap-1 text-[10px] font-bold text-wave-apricot" title="Rekor Skor">
+                                <i class="fa-solid fa-crown text-[9px]"></i>
+                                <span>${best}</span>
+                            </div>
+
+                            <div class="w-full h-full flex items-center justify-center mt-2">
+                                ${game.svg}
+                            </div>
+
+                            <!-- Hover Play Pill -->
+                            <div class="absolute inset-0 z-20 bg-wave-coral/85 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-wave-navy font-display font-extrabold text-xs shadow-lg flex items-center gap-1.5">
+                                    <i class="fa-solid fa-play text-wave-coral"></i> MAINKAN
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Info -->
+                        <div class="p-3.5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display font-extrabold text-sm sm:text-base text-wave-navy group-hover:text-wave-coral transition-colors mb-1 truncate">
+                                    ${game.title}
+                                </h3>
+                                <p class="text-wave-navy/70 text-[11px] leading-relaxed line-clamp-2">
+                                    ${game.desc}
+                                </p>
+                            </div>
+
+                            <div class="mt-3 pt-2 border-t border-wave-navy/10 flex items-center justify-between gap-1 text-[10px]">
+                                <span class="px-2 py-0.5 rounded-md font-extrabold ${getCategoryBadgeStyle(game.category)}">
+                                    ${game.category}
+                                </span>
+                                <span class="font-extrabold text-wave-ocean flex items-center gap-1" title="Simulasi jumlah pemain">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    ${formatNum(players)} main
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function resetLobby(e) {
+            if (e) e.preventDefault();
+            activeCategory = 'Semua';
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            renderCategories();
+            renderMabarQuickGrid();
+            renderGamesGrid();
+        }
+
+        function openRandomGame() {
+            sfx.click();
+            const g = GAMES_DATA[Math.floor(Math.random() * GAMES_DATA.length)];
+            openGameModal(g.id);
+        }
+
+        const searchInputEl = document.getElementById('search-input');
+        if (searchInputEl) {
+            searchInputEl.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderGamesGrid();
+            });
+        }
+
+        /* ==========================================================================
+           6. ARENA MODAL, CLEANUP & UNIVERSAL ENGINE FOR ALL 50 MINI-GAMES
+           ========================================================================== */
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        const domStage = document.getElementById('dom-game-stage');
+
+        let activeGameId = null;
+        let animationFrameId = null;
+        let activeIntervals = [];
+        let activeTimeouts = [];
+        let isGameRunning = false;
+        let isGamePaused = false;
+        let currentScore = 0;
+
+        const CANVAS_W = 480;
+        const CANVAS_H = 500;
+        const lrInput = { left: false, right: false };
+
+        function regInterval(fn, ms) {
+            const id = setInterval(fn, ms);
+            activeIntervals.push(id);
+            return id;
+        }
+
+        function regTimeout(fn, ms) {
+            const id = setTimeout(fn, ms);
+            activeTimeouts.push(id);
+            return id;
+        }
+
+        function clearAllGameTimers() {
+            cancelAnimationFrame(animationFrameId);
+            activeIntervals.forEach(clearInterval);
+            activeTimeouts.forEach(clearTimeout);
+            activeIntervals = [];
+            activeTimeouts = [];
+        }
+
+        function resizeGameCanvas() {
+            if (!canvas) return;
+            const maxWidth = Math.min(window.innerWidth - 28, 480);
+            const maxHeight = window.innerHeight - 230;
+            const aspect = CANVAS_W / CANVAS_H;
+            let displayW = maxWidth;
+            let displayH = displayW / aspect;
+            if (displayH > maxHeight && maxHeight > 250) {
+                displayH = maxHeight;
+                displayW = displayH * aspect;
+            }
+            canvas.width = CANVAS_W;
+            canvas.height = CANVAS_H;
+            canvas.style.width = `${Math.floor(displayW)}px`;
+            canvas.style.height = `${Math.floor(displayH)}px`;
+        }
+
+        window.addEventListener('resize', () => {
+            if (activeGameId) resizeGameCanvas();
+        });
+
+        function updateHUDScore(score) {
+            currentScore = score;
+            const curEl = document.getElementById('hud-current-score');
+            if (curEl) curEl.textContent = currentScore;
+            const best = Math.max(highScores[activeGameId] || 0, currentScore);
+            const bestEl = document.getElementById('hud-best-score');
+            if (bestEl) bestEl.textContent = best;
+        }
+
+        const DOM_GAME_IDS = new Set([
+            'reflex', 'memory', 'tictactoe', 'simon', 'math', 'mines', 'colormatch', 'typing', 'connect4',
+            'mabar_sumo', 'mabar_reflex', 'mabar_ttt', 'mabar_c4', 'mabar_rps', 'mabar_grid', 'mabar_bomb',
+            'breathe_flow', 'hi_lo_card', 'word_unscramble', 'number_guess', 'lights_out', 'pair_sum_10', 'pattern_next', 'speed_tap_10s', 'odd_emoji'
+        ]);
+
+        function openGameModal(gameId) {
+            sfx.click();
+            initAudio();
+            clearAllGameTimers();
+            activeGameId = gameId;
+            isGameRunning = false;
+            isGamePaused = false;
+
+            const gameInfo = GAMES_DATA.find(g => g.id === gameId);
+            document.getElementById('modal-game-title').textContent = gameInfo.title;
+            document.getElementById('game-controls-hint').textContent = gameInfo.hint;
+            document.getElementById('modal-sim-players').textContent = formatNum(playerCounts[gameId] || 750);
+
+            updateHUDScore(0);
+            document.getElementById('hud-best-score').textContent = highScores[gameId] || 0;
+            document.getElementById('pause-overlay').classList.add('hidden');
+            document.getElementById('hud-pause-icon').className = 'fa-solid fa-pause text-xs';
+
+            const isDom = DOM_GAME_IDS.has(gameId);
+            if (!isDom) {
+                canvas.classList.remove('hidden');
+                domStage.classList.add('hidden');
+                resizeGameCanvas();
+                drawNavyWaveBg();
+            } else {
+                canvas.classList.add('hidden');
+                domStage.classList.remove('hidden');
+                domStage.innerHTML = '';
+            }
+
+            const dpad = document.getElementById('mobile-dpad');
+            const lrCtrl = document.getElementById('mobile-lr-controls');
+            dpad.classList.add('hidden'); dpad.classList.remove('grid');
+            lrCtrl.classList.add('hidden'); lrCtrl.classList.remove('grid');
+
+            if (gameId === 'snake' || gameId === 'game2048') {
+                dpad.classList.remove('hidden'); dpad.classList.add('grid');
+            } else if (['brick', 'meteor', 'gem_rain'].includes(gameId)) {
+                lrCtrl.classList.remove('hidden'); lrCtrl.classList.add('grid');
+            }
+
+            const overlay = document.getElementById('game-overlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('overlay-badge').textContent = gameInfo.category;
+            document.getElementById('overlay-title').textContent = gameInfo.title;
+            document.getElementById('overlay-desc').textContent = gameInfo.desc;
+            document.getElementById('overlay-final-score-box').classList.add('hidden');
+            document.getElementById('overlay-new-record').classList.add('hidden');
+            document.getElementById('overlay-btn-text').textContent = 'GAS MAIN!';
+
+            document.getElementById('game-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGameModal() {
+            sfx.click();
+            clearAllGameTimers();
+            isGameRunning = false;
+            isGamePaused = false;
+            activeGameId = null;
+            document.getElementById('game-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function togglePauseGame() {
+            if (!isGameRunning) return;
+            sfx.click();
+            isGamePaused = !isGamePaused;
+            const pauseOverlay = document.getElementById('pause-overlay');
+            const pauseIcon = document.getElementById('hud-pause-icon');
+
+            if (isGamePaused) {
+                pauseOverlay.classList.remove('hidden');
+                pauseIcon.className = 'fa-solid fa-play text-xs text-wave-apricot';
+            } else {
+                pauseOverlay.classList.add('hidden');
+                pauseIcon.className = 'fa-solid fa-pause text-xs';
+                if (!DOM_GAME_IDS.has(activeGameId)) {
+                    animationFrameId = requestAnimationFrame(genericCanvasRouter);
+                }
+            }
+        }
+
+        function startActiveGame() {
+            sfx.click();
+            initAudio();
+            clearAllGameTimers();
+            document.getElementById('game-overlay').classList.add('hidden');
+            document.getElementById('pause-overlay').classList.add('hidden');
+            document.getElementById('hud-pause-icon').className = 'fa-solid fa-pause text-xs';
+
+            isGameRunning = true;
+            isGamePaused = false;
+            lrInput.left = false;
+            lrInput.right = false;
+            updateHUDScore(0);
+
+            launchSpecificGame(activeGameId);
+        }
+
+        function triggerGameOver(finalScore, customTitle = null) {
+            isGameRunning = false;
+            isGamePaused = false;
+            clearAllGameTimers();
+            sfx.gameOver();
+
+            const isNewRecord = saveHighScore(activeGameId, finalScore);
+            if (isNewRecord) setTimeout(() => sfx.win(), 220);
+
+            const overlay = document.getElementById('game-overlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('overlay-badge').textContent = 'SELESAI';
+            document.getElementById('overlay-title').textContent = customTitle || (isNewRecord ? 'REKOR BARU!' : 'GAME OVER!');
+            document.getElementById('overlay-desc').textContent = 'Mau coba lagi biar rekor makin tinggi?';
+
+            document.getElementById('overlay-final-score-box').classList.remove('hidden');
+            document.getElementById('overlay-final-score').textContent = formatNum(finalScore);
+            document.getElementById('overlay-new-record').classList.toggle('hidden', !isNewRecord);
+            document.getElementById('overlay-btn-text').textContent = 'MAIN LAGI';
+        }
+
+        function drawNavyWaveBg() {
+            if (!ctx) return;
+            ctx.fillStyle = '#162B4D';
+            ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+            ctx.fillStyle = 'rgba(59, 120, 161, 0.24)';
+            ctx.beginPath();
+            ctx.moveTo(0, CANVAS_H * 0.66);
+            ctx.bezierCurveTo(CANVAS_W * 0.35, CANVAS_H * 0.56, CANVAS_W * 0.65, CANVAS_H * 0.78, CANVAS_W, CANVAS_H * 0.68);
+            ctx.lineTo(CANVAS_W, CANVAS_H);
+            ctx.lineTo(0, CANVAS_H);
+            ctx.fill();
+        }
+
+        /* ==========================================================================
+           7. COMPLETE GAME IMPLEMENTATIONS (CORE 20 + MABAR 8 + EXPANSION 22)
+           ========================================================================== */
+        let G = {}; // Shared runtime state for active game
+
+        function launchSpecificGame(id) {
+            G = { id, frame: 0, lastTick: performance.now(), pointerHeld: false, pointerX: CANVAS_W / 2, pointerY: CANVAS_H / 2 };
+
+            switch (id) {
+                // --- CORE CANVAS GAMES ---
+                case 'snake': {
+                    const gs = 24;
+                    G.gs = gs; G.cols = CANVAS_W / gs; G.rows = Math.floor(CANVAS_H / gs);
+                    G.body = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+                    G.dir = { x: 1, y: 0 }; G.nextDir = { x: 1, y: 0 };
+                    G.interval = 115;
+                    spawnSnakeFood();
+                    break;
+                }
+                case 'flappy': {
+                    G.plane = { x: 110, y: CANVAS_H / 2, vy: 0, r: 15 };
+                    G.pipes = []; G.gap = 150;
+                    break;
+                }
+                case 'brick': {
+                    G.paddle = { w: 102, h: 14, x: (CANVAS_W - 102) / 2, y: CANVAS_H - 36, speed: 7.5 };
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H - 60, r: 9, vx: 3.6, vy: -4.2 };
+                    G.combo = 0; buildSunsetBricks();
+                    break;
+                }
+                case 'whack': {
+                    G.holes = [];
+                    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) G.holes.push({ x: 95 + c * 145, y: 140 + r * 130, type: null, timer: 0 });
+                    G.lives = 3; G.timeLeft = 40000; G.cooldown = 550;
+                    break;
+                }
+                case 'game2048': {
+                    G.grid = Array.from({ length: 4 }, () => Array(4).fill(0));
+                    add2048Tile(); add2048Tile(); render2048(); return;
+                }
+                case 'meteor': {
+                    G.ship = { x: CANVAS_W / 2, y: CANVAS_H - 60, speed: 7 };
+                    G.meteors = []; G.stars = [];
+                    break;
+                }
+                case 'aim': {
+                    G.timeLeft = 30000; spawnAimTarget();
+                    break;
+                }
+                case 'dino': {
+                    G.groundY = CANVAS_H - 85;
+                    G.dino = { x: 75, y: CANVAS_H - 85, w: 30, h: 38, vy: 0, grounded: true };
+                    G.obstacles = [];
+                    break;
+                }
+                case 'stack': {
+                    G.blocks = [{ x: 130, w: 220, y: CANVAS_H - 45, color: '#3B78A1' }];
+                    G.current = { x: 40, w: 220, y: CANVAS_H - 73, dir: 1, speed: 3.6, color: '#E65C3C' };
+                    G.palette = ['#E65C3C', '#F38A53', '#F5B882', '#E1E8EE', '#5B9BC0', '#3B78A1'];
+                    break;
+                }
+                case 'bubble': {
+                    G.bubbles = []; G.timeLeft = 45000;
+                    for (let i = 0; i < 12; i++) spawnBubble(true);
+                    break;
+                }
+                case 'penalty': {
+                    G.keeperX = CANVAS_W / 2; G.keeperDir = 1;
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H - 70, tx: null, ty: null, kicking: false };
+                    G.savesLeft = 3;
+                    break;
+                }
+
+                // --- MABAR PONG 2P CANVAS ---
+                case 'mabar_pong': {
+                    G.p1 = { x: CANVAS_W / 2 - 48, y: 28, w: 96, h: 12, score: 0, speed: 7 };
+                    G.p2 = { x: CANVAS_W / 2 - 48, y: CANVAS_H - 40, w: 96, h: 12, score: 0, speed: 7 };
+                    resetPongBall(1);
+                    break;
+                }
+
+                // --- EXPANSION CANVAS GAMES ---
+                case 'zen_garden': {
+                    G.ripples = []; G.strokes = [];
+                    break;
+                }
+                case 'star_catcher': {
+                    G.basketX = CANVAS_W / 2; G.stars = []; G.timeLeft = 40000;
+                    break;
+                }
+                case 'cloud_drift': {
+                    G.bird = { x: 110, y: CANVAS_H / 2, vy: -2 };
+                    G.drops = []; G.clouds = [];
+                    break;
+                }
+                case 'lantern_sky': {
+                    G.lanterns = []; G.timeLeft = 35000;
+                    break;
+                }
+                case 'tide_pool': {
+                    G.items = []; G.timeLeft = 35000;
+                    for (let i = 0; i < 8; i++) spawnTideItem();
+                    break;
+                }
+                case 'coin_dash': {
+                    G.coin = null; G.hazard = null; G.timeLeft = 30000; spawnCoinDash();
+                    break;
+                }
+                case 'basket_hoop': {
+                    G.hoop = { x: CANVAS_W / 2, y: 120, w: 84, dir: 1, speed: 2.6 };
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H - 65, vx: 0, vy: 0, flying: false };
+                    G.timeLeft = 40000;
+                    break;
+                }
+                case 'rocket_climb': {
+                    G.rocket = { x: CANVAS_W / 2, y: CANVAS_H / 2, vy: 0 };
+                    break;
+                }
+                case 'gem_rain': {
+                    G.catcher = { x: CANVAS_W / 2 - 45, w: 90, h: 14, y: CANVAS_H - 36, speed: 7.5 };
+                    G.gems = []; G.lives = 3;
+                    break;
+                }
+                case 'target_shrink': {
+                    G.outerR = 95; G.targetR = 26; G.cx = CANVAS_W / 2; G.cy = CANVAS_H / 2;
+                    break;
+                }
+                case 'reaction_ladder': {
+                    G.barX = 40; G.barDir = 1; G.barSpeed = 4.2;
+                    G.zoneX = CANVAS_W / 2 - 42; G.zoneW = 84;
+                    break;
+                }
+                case 'wave_bounce': {
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H / 2, vx: 3.8, vy: -4.2, r: 12 };
+                    break;
+                }
+                case 'color_mix': {
+                    G.orbs = []; G.timeLeft = 35000;
+                    for (let i = 0; i < 10; i++) spawnColorOrb();
+                    break;
+                }
+
+                // --- ALL DOM GAMES ---
+                case 'reflex': initReflex(); return;
+                case 'memory': initMemory(); return;
+                case 'tictactoe': initTicTacToe(); return;
+                case 'simon': initSimon(); return;
+                case 'math': initMath(); return;
+                case 'mines': initMines(); return;
+                case 'colormatch': initColorMatch(); return;
+                case 'typing': initTyping(); return;
+                case 'connect4': initConnect4(); return;
+
+                case 'mabar_sumo': initMabarSumo(); return;
+                case 'mabar_reflex': initMabarReflex(); return;
+                case 'mabar_ttt': initMabarTTT(); return;
+                case 'mabar_c4': initMabarC4(); return;
+                case 'mabar_rps': initMabarRPS(); return;
+                case 'mabar_grid': initMabarGrid(); return;
+                case 'mabar_bomb': initMabarBomb(); return;
+
+                case 'breathe_flow': initBreatheFlow(); return;
+                case 'hi_lo_card': initHiLoCard(); return;
+                case 'word_unscramble': initWordUnscramble(); return;
+                case 'number_guess': initNumberGuess(); return;
+                case 'lights_out': initLightsOut(); return;
+                case 'pair_sum_10': initPairSum10(); return;
+                case 'pattern_next': initPatternNext(); return;
+                case 'speed_tap_10s': initSpeedTap10s(); return;
+                case 'odd_emoji': initOddEmoji(); return;
+            }
+
+            animationFrameId = requestAnimationFrame(genericCanvasRouter);
+        }
+
+        function genericCanvasRouter(now) {
+            if (!isGameRunning || isGamePaused || !activeGameId || DOM_GAME_IDS.has(activeGameId)) return;
+            const dt = Math.min(40, now - G.lastTick);
+            G.lastTick = now;
+            G.frame++;
+
+            switch (activeGameId) {
+                case 'snake': stepSnake(now); break;
+                case 'flappy': stepFlappy(); break;
+                case 'brick': stepBrick(); break;
+                case 'whack': stepWhack(dt); break;
+                case 'meteor': stepMeteor(); break;
+                case 'aim': stepAim(dt); break;
+                case 'dino': stepDino(); break;
+                case 'stack': stepStack(); break;
+                case 'bubble': stepBubble(dt); break;
+                case 'penalty': stepPenalty(); break;
+                case 'mabar_pong': stepMabarPong(); break;
+                case 'zen_garden': stepZenGarden(); break;
+                case 'star_catcher': stepStarCatcher(dt); break;
+                case 'cloud_drift': stepCloudDrift(); break;
+                case 'lantern_sky': stepLanternSky(dt); break;
+                case 'tide_pool': stepTidePool(dt); break;
+                case 'coin_dash': stepCoinDash(dt); break;
+                case 'basket_hoop': stepBasketHoop(dt); break;
+                case 'rocket_climb': stepRocketClimb(); break;
+                case 'gem_rain': stepGemRain(); break;
+                case 'target_shrink': stepTargetShrink(); break;
+                case 'reaction_ladder': stepReactionLadder(); break;
+                case 'wave_bounce': stepWaveBounce(); break;
+                case 'color_mix': stepColorMix(dt); break;
+            }
+
+            animationFrameId = requestAnimationFrame(genericCanvasRouter);
+        }
+
+        /* --- Canvas Game Steps --- */
+        function spawnSnakeFood() {
+            let ok = false;
+            while (!ok) {
+                const fx = Math.floor(Math.random() * G.cols);
+                const fy = Math.floor(Math.random() * G.rows);
+                ok = !G.body.some(s => s.x === fx && s.y === fy);
+                if (ok) G.food = { x: fx, y: fy, gold: Math.random() < 0.25 };
+            }
+        }
+        function setSnakeDir(dx, dy) {
+            if (!isGameRunning || isGamePaused || activeGameId !== 'snake') return;
+            if (G.dir.x + dx === 0 && G.dir.y + dy === 0) return;
+            G.nextDir = { x: dx, y: dy };
+        }
+        function stepSnake(now) {
+            if (now - G.lastMove > G.interval) {
+                G.lastMove = now;
+                G.dir = G.nextDir;
+                const head = { x: G.body[0].x + G.dir.x, y: G.body[0].y + G.dir.y };
+                if (head.x < 0 || head.x >= G.cols || head.y < 0 || head.y >= G.rows || G.body.some(s => s.x === head.x && s.y === head.y)) {
+                    triggerGameOver(currentScore); return;
+                }
+                G.body.unshift(head);
+                if (head.x === G.food.x && head.y === G.food.y) {
+                    sfx.score(); updateHUDScore(currentScore + (G.food.gold ? 25 : 10));
+                    G.interval = Math.max(65, G.interval - 2); spawnSnakeFood();
+                } else G.body.pop();
+            }
+            drawNavyWaveBg();
+            const gs = G.gs;
+            ctx.fillStyle = G.food.gold ? '#F5B882' : '#E65C3C';
+            ctx.beginPath(); ctx.arc((G.food.x + 0.5) * gs, (G.food.y + 0.5) * gs, gs * 0.38, 0, Math.PI * 2); ctx.fill();
+            G.body.forEach((s, i) => {
+                ctx.fillStyle = i === 0 ? '#F38A53' : '#5B9BC0';
+                ctx.beginPath(); ctx.roundRect(s.x * gs + 2, s.y * gs + 2, gs - 4, gs - 4, 6); ctx.fill();
+            });
+        }
+
+        function flappyJump() { if (isGameRunning && !isGamePaused && activeGameId === 'flappy') { G.plane.vy = -7.2; sfx.jump(); } }
+        function stepFlappy() {
+            const p = G.plane; p.vy += 0.42; p.y += p.vy;
+            if (G.frame % 92 === 0) G.pipes.push({ x: CANVAS_W + 20, topH: Math.floor(Math.random() * (CANVAS_H - G.gap - 140)) + 65, passed: false });
+            if (p.y - p.r < 0 || p.y + p.r > CANVAS_H) { triggerGameOver(currentScore); return; }
+            drawNavyWaveBg();
+            for (let i = G.pipes.length - 1; i >= 0; i--) {
+                const pipe = G.pipes[i]; pipe.x -= 3.1;
+                if (!pipe.passed && pipe.x + 54 < p.x) { pipe.passed = true; sfx.score(); updateHUDScore(currentScore + 1); }
+                if (p.x + p.r - 3 > pipe.x && p.x - p.r + 3 < pipe.x + 54 && (p.y - p.r + 3 < pipe.topH || p.y + p.r - 3 > pipe.topH + G.gap)) {
+                    triggerGameOver(currentScore); return;
+                }
+                ctx.fillStyle = '#E65C3C';
+                ctx.beginPath(); ctx.roundRect(pipe.x, -4, 54, pipe.topH + 4, 8); ctx.fill();
+                ctx.beginPath(); ctx.roundRect(pipe.x, pipe.topH + G.gap, 54, CANVAS_H, 8); ctx.fill();
+                if (pipe.x < -60) G.pipes.splice(i, 1);
+            }
+            ctx.fillStyle = '#F5B882';
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        function buildSunsetBricks() {
+            const rows = 5, cols = 7, pad = 10, left = 22, top = 50, bw = (CANVAS_W - left * 2 - pad * (cols - 1)) / cols;
+            const colors = ['#E65C3C', '#F38A53', '#F5B882', '#E1E8EE', '#5B9BC0'];
+            G.bricks = [];
+            for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) G.bricks.push({ x: left + c * (bw + pad), y: top + r * 30, w: bw, h: 20, color: colors[r], alive: true });
+        }
+        function stepBrick() {
+            const { paddle, ball } = G;
+            if (lrInput.left) paddle.x -= paddle.speed;
+            if (lrInput.right) paddle.x += paddle.speed;
+            paddle.x = Math.max(8, Math.min(CANVAS_W - paddle.w - 8, paddle.x));
+            ball.x += ball.vx; ball.y += ball.vy;
+            if (ball.x - ball.r < 0 || ball.x + ball.r > CANVAS_W) { ball.vx *= -1; sfx.hit(); }
+            if (ball.y - ball.r < 0) { ball.vy *= -1; sfx.hit(); }
+            if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h && ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
+                const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+                const spd = Math.min(8, Math.hypot(ball.vx, ball.vy) * 1.015);
+                ball.vx = spd * Math.sin(hit * Math.PI / 3); ball.vy = -Math.abs(spd * Math.cos(hit * Math.PI / 3));
+                G.combo = 0; sfx.jump();
+            }
+            if (ball.y - ball.r > CANVAS_H) { triggerGameOver(currentScore); return; }
+            let alive = 0;
+            for (const b of G.bricks) {
+                if (!b.alive) continue; alive++;
+                if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+                    b.alive = false; ball.vy *= -1; G.combo++; sfx.score();
+                    updateHUDScore(currentScore + 10 + (G.combo - 1) * 5); break;
+                }
+            }
+            if (alive === 0) { sfx.win(); buildSunsetBricks(); ball.y = CANVAS_H - 70; ball.vy = -Math.abs(ball.vy); }
+            drawNavyWaveBg();
+            G.bricks.forEach(b => { if (!b.alive) return; ctx.fillStyle = b.color; ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 6); ctx.fill(); });
+            ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7); ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        /* --- 2048 Sunset Logic --- */
+        function add2048Tile() {
+            const empty = [];
+            for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (G.grid[r][c] === 0) empty.push([r, c]);
+            if (empty.length) {
+                const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+                G.grid[r][c] = Math.random() < 0.85 ? 2 : 4;
+            }
+        }
+        function slide2048Line(line) {
+            const filtered = line.filter(v => v !== 0);
+            const out = [];
+            let gained = 0;
+            for (let i = 0; i < filtered.length; i++) {
+                if (i + 1 < filtered.length && filtered[i] === filtered[i + 1]) {
+                    const merged = filtered[i] * 2;
+                    out.push(merged);
+                    gained += merged;
+                    i++;
+                } else {
+                    out.push(filtered[i]);
+                }
+            }
+            while (out.length < 4) out.push(0);
+            return { out, gained };
+        }
+        function move2048(dir) {
+            if (!isGameRunning || isGamePaused || activeGameId !== 'game2048') return;
+            let moved = false;
+            let totalGained = 0;
+            const next = Array.from({ length: 4 }, () => Array(4).fill(0));
+
+            for (let i = 0; i < 4; i++) {
+                let line = [];
+                if (dir === 'LEFT') line = G.grid[i].slice();
+                else if (dir === 'RIGHT') line = G.grid[i].slice().reverse();
+                else if (dir === 'UP') line = [0, 1, 2, 3].map(r => G.grid[r][i]);
+                else if (dir === 'DOWN') line = [3, 2, 1, 0].map(r => G.grid[r][i]);
+
+                const { out, gained } = slide2048Line(line);
+                totalGained += gained;
+                if (out.some((v, idx) => v !== line[idx])) moved = true;
+
+                if (dir === 'LEFT') next[i] = out;
+                else if (dir === 'RIGHT') next[i] = out.slice().reverse();
+                else if (dir === 'UP') [0, 1, 2, 3].forEach(r => { next[r][i] = out[r]; });
+                else if (dir === 'DOWN') [3, 2, 1, 0].forEach((r, idx) => { next[r][i] = out[idx]; });
+            }
+
+            if (moved) {
+                G.grid = next;
+                add2048Tile();
+                sfx.score();
+                updateHUDScore(currentScore + totalGained);
+                render2048();
+
+                const hasEmpty = G.grid.flat().includes(0);
+                let canMerge = false;
+                for (let r = 0; r < 4; r++) {
+                    for (let c = 0; c < 4; c++) {
+                        if (r < 3 && G.grid[r][c] === G.grid[r + 1][c]) canMerge = true;
+                        if (c < 3 && G.grid[r][c] === G.grid[r][c + 1]) canMerge = true;
+                    }
+                }
+                if (!hasEmpty && !canMerge) {
+                    triggerGameOver(currentScore, 'PAPAN PENUH!');
+                }
+            }
+        }
+        function get2048TileClass(val) {
+            const map = {
+                0: 'bg-wave-mist/60 text-transparent',
+                2: 'bg-[#F5B882] text-wave-navy',
+                4: 'bg-[#F38A53] text-white',
+                8: 'bg-[#E65C3C] text-white',
+                16: 'bg-[#C83E2B] text-white',
+                32: 'bg-[#5B9BC0] text-white',
+                64: 'bg-[#3B78A1] text-white',
+                128: 'bg-[#162B4D] text-wave-apricot ring-2 ring-wave-apricot'
+            };
+            return map[val] || 'bg-wave-navy text-white ring-2 ring-wave-coral';
+        }
+        function render2048() {
+            domStage.innerHTML = `
+                <div class="text-center font-display font-extrabold text-xs text-wave-navy mb-2.5">
+                    GABUNGKAN ANGKA MENUJU 2048 • GESER / PANAH
+                </div>
+                <div class="bg-wave-navy p-3 rounded-2xl grid grid-cols-4 gap-2.5 flex-1">
+                    ${G.grid.flat().map(val => `
+                        <div class="rounded-xl font-display font-extrabold text-2xl sm:text-3xl flex items-center justify-center transition-all ${get2048TileClass(val)}">
+                            ${val || ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function stepWhack(dt) {
+            G.timeLeft -= dt;
+            if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'WAKTU HABIS!'); return; }
+            G.cooldown -= dt;
+            if (G.cooldown <= 0) {
+                const empty = G.holes.filter(h => !h.type);
+                if (empty.length) { const h = empty[Math.floor(Math.random() * empty.length)]; h.type = Math.random() < 0.25 ? 'urchin' : 'crab'; h.timer = 1250; }
+                G.cooldown = 520;
+            }
+            drawNavyWaveBg();
+            ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = '#F5B882'; ctx.textAlign = 'left';
+            ctx.fillText('NYAWA: ' + '❤️'.repeat(G.lives), 24, 34);
+            ctx.fillStyle = '#E1E8EE'; ctx.textAlign = 'right';
+            ctx.fillText(`WAKTU: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W - 24, 34);
+            G.holes.forEach(h => {
+                ctx.fillStyle = '#0F1E36'; ctx.beginPath(); ctx.ellipse(h.x, h.y + 18, 42, 13, 0, 0, Math.PI * 2); ctx.fill();
+                if (h.type) {
+                    h.timer -= dt; if (h.timer <= 0) { h.type = null; return; }
+                    ctx.font = '40px sans-serif'; ctx.textAlign = 'center';
+                    ctx.fillText(h.type === 'crab' ? '🦀' : '🦔', h.x, h.y + 8);
+                }
+            });
+        }
+
+        function stepMeteor() {
+            const { ship } = G;
+            if (lrInput.left) ship.x -= ship.speed;
+            if (lrInput.right) ship.x += ship.speed;
+            ship.x = Math.max(24, Math.min(CANVAS_W - 24, ship.x));
+            if (G.frame % 26 === 0) G.meteors.push({ x: Math.random() * (CANVAS_W - 40) + 20, y: -25, r: 16, vy: 4.1 });
+            if (G.frame % 60 === 0) G.stars.push({ x: Math.random() * (CANVAS_W - 40) + 20, y: -20, vy: 3.3 });
+            if (G.frame % 25 === 0) updateHUDScore(currentScore + 1);
+            drawNavyWaveBg();
+            for (let i = G.stars.length - 1; i >= 0; i--) {
+                const s = G.stars[i]; s.y += s.vy;
+                if (Math.hypot(ship.x - s.x, ship.y - s.y) < 28) { sfx.score(); updateHUDScore(currentScore + 15); G.stars.splice(i, 1); continue; }
+                ctx.fillStyle = '#F5B882'; ctx.beginPath(); ctx.arc(s.x, s.y, 10, 0, Math.PI * 2); ctx.fill();
+                if (s.y > CANVAS_H + 20) G.stars.splice(i, 1);
+            }
+            for (let i = G.meteors.length - 1; i >= 0; i--) {
+                const m = G.meteors[i]; m.y += m.vy;
+                if (Math.hypot(ship.x - m.x, ship.y - m.y) < m.r + 12) { triggerGameOver(currentScore); return; }
+                ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+                if (m.y > CANVAS_H + 30) G.meteors.splice(i, 1);
+            }
+            ctx.fillStyle = '#5B9BC0'; ctx.beginPath(); ctx.moveTo(ship.x, ship.y - 20); ctx.lineTo(ship.x - 16, ship.y + 15); ctx.lineTo(ship.x + 16, ship.y + 15); ctx.closePath(); ctx.fill();
+        }
+
+        function spawnAimTarget() { G.target = { x: 60 + Math.random() * (CANVAS_W - 120), y: 80 + Math.random() * (CANVAS_H - 140), r: 32 }; }
+        function stepAim(dt) {
+            G.timeLeft -= dt;
+            if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'WAKTU HABIS!'); return; }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 15px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`WAKTU: ${(G.timeLeft / 1000).toFixed(1)}s`, CANVAS_W / 2, 34);
+            const t = G.target;
+            ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(t.x, t.y, t.r * 0.55, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.arc(t.x, t.y, t.r * 0.22, 0, Math.PI * 2); ctx.fill();
+        }
+
+        function dinoJump() { if (isGameRunning && !isGamePaused && activeGameId === 'dino' && G.dino.grounded) { G.dino.vy = -11.5; G.dino.grounded = false; sfx.jump(); } }
+        function stepDino() {
+            const d = G.dino; d.vy += 0.58; d.y += d.vy;
+            if (d.y >= G.groundY) { d.y = G.groundY; d.vy = 0; d.grounded = true; }
+            if (G.frame % 80 === 0) G.obstacles.push({ x: CANVAS_W + 20, w: 26, h: 36 });
+            if (G.frame % 15 === 0) updateHUDScore(currentScore + 1);
+            drawNavyWaveBg();
+            ctx.fillStyle = '#3B78A1'; ctx.fillRect(0, G.groundY, CANVAS_W, CANVAS_H - G.groundY);
+            ctx.fillStyle = '#F5B882'; ctx.beginPath(); ctx.roundRect(d.x, d.y - d.h, d.w, d.h, 8); ctx.fill();
+            for (let i = G.obstacles.length - 1; i >= 0; i--) {
+                const o = G.obstacles[i]; o.x -= 4.9;
+                if (d.x + d.w - 4 > o.x && d.x + 4 < o.x + o.w && d.y > G.groundY - o.h + 4) { triggerGameOver(currentScore); return; }
+                ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.roundRect(o.x, G.groundY - o.h, o.w, o.h, 6); ctx.fill();
+                if (o.x < -40) G.obstacles.splice(i, 1);
+            }
+        }
+
+        function dropStackBlock() {
+            if (!isGameRunning || isGamePaused || activeGameId !== 'stack') return;
+            const prev = G.blocks[G.blocks.length - 1], curr = G.current;
+            const overlapW = Math.min(prev.x + prev.w, curr.x + curr.w) - Math.max(prev.x, curr.x);
+            if (overlapW <= 4) { triggerGameOver(currentScore); return; }
+            sfx.score();
+            const perfect = Math.abs(curr.x - prev.x) < 6;
+            const finalX = perfect ? prev.x : Math.max(prev.x, curr.x);
+            const finalW = perfect ? prev.w : overlapW;
+            G.blocks.push({ x: finalX, w: finalW, y: curr.y, color: curr.color });
+            updateHUDScore(currentScore + (perfect ? 25 : 10));
+            if (G.blocks.length > 10) G.blocks.forEach(b => b.y += 28);
+            const topY = G.blocks[G.blocks.length - 1].y;
+            G.current = { x: 20, w: finalW, y: topY - 28, dir: 1, speed: Math.min(8.5, 3.6 + G.blocks.length * 0.15), color: G.palette[G.blocks.length % G.palette.length] };
+        }
+        function stepStack() {
+            const curr = G.current; curr.x += curr.dir * curr.speed;
+            if (curr.x + curr.w > CANVAS_W - 10) { curr.x = CANVAS_W - 10 - curr.w; curr.dir = -1; }
+            if (curr.x < 10) { curr.x = 10; curr.dir = 1; }
+            drawNavyWaveBg();
+            G.blocks.forEach(b => { ctx.fillStyle = b.color; ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, 25, 6); ctx.fill(); });
+            ctx.fillStyle = curr.color; ctx.beginPath(); ctx.roundRect(curr.x, curr.y, curr.w, 25, 6); ctx.fill();
+        }
+
+        function spawnBubble(randomY = false) {
+            const colors = ['#E65C3C', '#F38A53', '#F5B882', '#5B9BC0', '#E1E8EE'];
+            G.bubbles.push({ x: 40 + Math.random() * (CANVAS_W - 80), y: randomY ? Math.random() * CANVAS_H : CANVAS_H + 30, r: 22 + Math.random() * 14, vy: 1.2 + Math.random() * 1.4, color: colors[Math.floor(Math.random() * colors.length)] });
+        }
+        function stepBubble(dt) {
+            G.timeLeft -= dt;
+            if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'SESI SANTAI SELESAI 🫧'); return; }
+            if (G.bubbles.length < 14 && Math.random() < 0.08) spawnBubble();
+            drawNavyWaveBg();
+            ctx.fillStyle = '#E1E8EE'; ctx.font = '700 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`MODE CHILL • ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            for (let i = G.bubbles.length - 1; i >= 0; i--) {
+                const b = G.bubbles[i]; b.y -= b.vy;
+                ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = b.color; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                if (b.y < -40) G.bubbles.splice(i, 1);
+            }
+        }
+
+        function kickPenaltyToward(tx, ty) {
+            if (!isGameRunning || isGamePaused || G.ball.kicking) return;
+            G.ball.tx = Math.max(70, Math.min(CANVAS_W - 70, tx));
+            G.ball.ty = Math.max(95, Math.min(220, ty));
+            G.ball.kicking = true; sfx.jump();
+        }
+        function stepPenalty() {
+            G.keeperX += G.keeperDir * 3.5;
+            if (G.keeperX > CANVAS_W - 105) G.keeperDir = -1;
+            if (G.keeperX < 105) G.keeperDir = 1;
+            if (G.ball.kicking) {
+                G.ball.x += (G.ball.tx - G.ball.x) * 0.16;
+                G.ball.y += (G.ball.ty - G.ball.y) * 0.16;
+                if (Math.hypot(G.ball.tx - G.ball.x, G.ball.ty - G.ball.y) < 8) {
+                    if (Math.abs(G.ball.x - G.keeperX) < 38) { sfx.bomb(); G.savesLeft--; if (G.savesLeft <= 0) { triggerGameOver(currentScore); return; } }
+                    else { sfx.score(); updateHUDScore(currentScore + 25); }
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H - 70, tx: null, ty: null, kicking: false };
+                }
+            }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#275072'; ctx.fillRect(0, 230, CANVAS_W, CANVAS_H - 230);
+            ctx.strokeStyle = '#FFF'; ctx.lineWidth = 5; ctx.strokeRect(60, 85, CANVAS_W - 120, 145);
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`KESEMPATAN: ${'⚽'.repeat(G.savesLeft)}`, CANVAS_W / 2, 42);
+            ctx.fillStyle = '#5B9BC0'; ctx.beginPath(); ctx.roundRect(G.keeperX - 24, 145, 48, 82, 10); ctx.fill();
+            ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.arc(G.ball.x, G.ball.y, 14, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // --- MABAR PONG 2P ---
+        function resetPongBall(dirY) {
+            G.ball = { x: CANVAS_W / 2, y: CANVAS_H / 2, r: 9, vx: (Math.random() < 0.5 ? -1 : 1) * 3.8, vy: dirY * 4.2 };
+        }
+        function stepMabarPong() {
+            const { p1, p2, ball } = G;
+            if (G.keys?.a) p1.x -= p1.speed;
+            if (G.keys?.d) p1.x += p1.speed;
+            if (G.keys?.left) p2.x -= p2.speed;
+            if (G.keys?.right) p2.x += p2.speed;
+            p1.x = Math.max(10, Math.min(CANVAS_W - p1.w - 10, p1.x));
+            p2.x = Math.max(10, Math.min(CANVAS_W - p2.w - 10, p2.x));
+
+            ball.x += ball.vx; ball.y += ball.vy;
+            if (ball.x - ball.r < 0 || ball.x + ball.r > CANVAS_W) { ball.vx *= -1; sfx.hit(); }
+            if (ball.y - ball.r <= p1.y + p1.h && ball.y + ball.r >= p1.y && ball.x >= p1.x && ball.x <= p1.x + p1.w) {
+                ball.vy = Math.abs(ball.vy) * 1.04; ball.vx += (ball.x - (p1.x + p1.w / 2)) * 0.06; sfx.jump();
+            }
+            if (ball.y + ball.r >= p2.y && ball.y - ball.r <= p2.y + p2.h && ball.x >= p2.x && ball.x <= p2.x + p2.w) {
+                ball.vy = -Math.abs(ball.vy) * 1.04; ball.vx += (ball.x - (p2.x + p2.w / 2)) * 0.06; sfx.jump();
+            }
+            if (ball.y < 0) {
+                p2.score++; sfx.score(); updateHUDScore(Math.max(p1.score, p2.score) * 20);
+                if (p2.score >= 5) { triggerGameOver(p2.score * 20, 'PEMAIN 2 MENANG! 🏆'); return; }
+                resetPongBall(1);
+            } else if (ball.y > CANVAS_H) {
+                p1.score++; sfx.score(); updateHUDScore(Math.max(p1.score, p2.score) * 20);
+                if (p1.score >= 5) { triggerGameOver(p1.score * 20, 'PEMAIN 1 MENANG! 🏆'); return; }
+                resetPongBall(-1);
+            }
+
+            drawNavyWaveBg();
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.setLineDash([8, 8]);
+            ctx.beginPath(); ctx.moveTo(20, CANVAS_H / 2); ctx.lineTo(CANVAS_W - 20, CANVAS_H / 2); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 13px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText(`P1: ${p1.score} / 5`, 20, 20);
+            ctx.fillStyle = '#5B9BC0'; ctx.textAlign = 'right';
+            ctx.fillText(`P2: ${p2.score} / 5`, CANVAS_W - 20, CANVAS_H - 12);
+
+            ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.roundRect(p1.x, p1.y, p1.w, p1.h, 6); ctx.fill();
+            ctx.fillStyle = '#5B9BC0'; ctx.beginPath(); ctx.roundRect(p2.x, p2.y, p2.w, p2.h, 6); ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // --- EXPANSION CANVAS STEPS ---
+        function stepZenGarden() {
+            drawNavyWaveBg();
+            for (let i = G.ripples.length - 1; i >= 0; i--) {
+                const r = G.ripples[i]; r.radius += 1.6; r.alpha -= 0.02;
+                if (r.alpha <= 0) { G.ripples.splice(i, 1); continue; }
+                ctx.strokeStyle = `rgba(245, 184, 130, ${r.alpha})`; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.fillStyle = '#E1E8EE'; ctx.font = '700 13px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('ZEN GARDEN • RIak & NADA SANTAI', CANVAS_W / 2, 32);
+        }
+        function stepStarCatcher(dt) {
+            G.timeLeft -= dt; if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'WAKTU HABIS! 🌟'); return; }
+            if (G.frame % 32 === 0) G.stars.push({ x: 30 + Math.random() * (CANVAS_W - 60), y: -20, vy: 2.8 });
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`WAKTU: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            for (let i = G.stars.length - 1; i >= 0; i--) {
+                const s = G.stars[i]; s.y += s.vy;
+                if (Math.abs(s.x - G.basketX) < 42 && Math.abs(s.y - (CANVAS_H - 42)) < 24) { sfx.score(); updateHUDScore(currentScore + 10); G.stars.splice(i, 1); continue; }
+                ctx.font = '24px sans-serif'; ctx.fillText('⭐', s.x, s.y);
+                if (s.y > CANVAS_H + 20) G.stars.splice(i, 1);
+            }
+            ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.roundRect(G.basketX - 42, CANVAS_H - 48, 84, 14, 7); ctx.fill();
+        }
+        function stepCloudDrift() {
+            const b = G.bird; b.vy += 0.35; b.y += b.vy;
+            if (b.y < 20) { b.y = 20; b.vy = 0; }
+            if (b.y > CANVAS_H - 20) { b.y = CANVAS_H - 20; b.vy = -2; }
+            if (G.frame % 55 === 0) G.drops.push({ x: CANVAS_W + 15, y: 60 + Math.random() * (CANVAS_H - 120) });
+            drawNavyWaveBg();
+            for (let i = G.drops.length - 1; i >= 0; i--) {
+                const d = G.drops[i]; d.x -= 3.2;
+                if (Math.hypot(b.x - d.x, b.y - d.y) < 26) { sfx.score(); updateHUDScore(currentScore + 10); G.drops.splice(i, 1); continue; }
+                ctx.fillStyle = '#E1E8EE'; ctx.beginPath(); ctx.arc(d.x, d.y, 9, 0, Math.PI * 2); ctx.fill();
+                if (d.x < -20) G.drops.splice(i, 1);
+            }
+            ctx.fillStyle = '#F5B882'; ctx.beginPath(); ctx.arc(b.x, b.y, 15, 0, Math.PI * 2); ctx.fill();
+        }
+        function stepLanternSky(dt) {
+            G.timeLeft -= dt; if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'LENTERA SELESAI 🏮'); return; }
+            if (G.frame % 35 === 0) G.lanterns.push({ x: 40 + Math.random() * (CANVAS_W - 80), y: CANVAS_H + 20, vy: 1.6 + Math.random() });
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`SISA: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            for (let i = G.lanterns.length - 1; i >= 0; i--) {
+                const l = G.lanterns[i]; l.y -= l.vy;
+                ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.roundRect(l.x - 16, l.y - 20, 32, 38, 10); ctx.fill();
+                if (l.y < -30) G.lanterns.splice(i, 1);
+            }
+        }
+        function spawnTideItem() {
+            const icons = ['🐚', '🪼', '🪸', '🐠'];
+            G.items.push({ x: 50 + Math.random() * (CANVAS_W - 100), y: 70 + Math.random() * (CANVAS_H - 120), icon: icons[Math.floor(Math.random() * icons.length)] });
+        }
+        function stepTidePool(dt) {
+            G.timeLeft -= dt; if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'KOLAM DAMAI SELESAI 🐚'); return; }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#E1E8EE'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`WAKTU: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            G.items.forEach(it => { ctx.font = '32px sans-serif'; ctx.fillText(it.icon, it.x, it.y); });
+        }
+        function spawnCoinDash() {
+            G.coin = { x: 55 + Math.random() * (CANVAS_W - 110), y: 80 + Math.random() * (CANVAS_H - 140), r: 22 };
+            G.hazard = { x: 55 + Math.random() * (CANVAS_W - 110), y: 80 + Math.random() * (CANVAS_H - 140), r: 18 };
+        }
+        function stepCoinDash(dt) {
+            G.timeLeft -= dt; if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'WAKTU HABIS!'); return; }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`WAKTU: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            ctx.fillStyle = '#F5B882'; ctx.beginPath(); ctx.arc(G.coin.x, G.coin.y, G.coin.r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.arc(G.hazard.x, G.hazard.y, G.hazard.r, 0, Math.PI * 2); ctx.fill();
+        }
+        function stepBasketHoop(dt) {
+            G.timeLeft -= dt; if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'WAKTU HABIS!'); return; }
+            const h = G.hoop; h.x += h.dir * h.speed;
+            if (h.x > CANVAS_W - 60) h.dir = -1; if (h.x < 60) h.dir = 1;
+            if (G.ball.flying) {
+                G.ball.x += G.ball.vx; G.ball.y += G.ball.vy; G.ball.vy += 0.25;
+                if (Math.abs(G.ball.x - h.x) < h.w / 2 && Math.abs(G.ball.y - h.y) < 18) {
+                    sfx.score(); updateHUDScore(currentScore + 20);
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H - 65, vx: 0, vy: 0, flying: false };
+                } else if (G.ball.y > CANVAS_H + 20 || G.ball.y < -20) {
+                    G.ball = { x: CANVAS_W / 2, y: CANVAS_H - 65, vx: 0, vy: 0, flying: false };
+                }
+            }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`WAKTU: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            ctx.strokeStyle = '#E65C3C'; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.moveTo(h.x - h.w / 2, h.y); ctx.lineTo(h.x + h.w / 2, h.y); ctx.stroke();
+            ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.arc(G.ball.x, G.ball.y, 14, 0, Math.PI * 2); ctx.fill();
+        }
+        function stepRocketClimb() {
+            const r = G.rocket;
+            r.vy += G.pointerHeld ? -0.45 : 0.35;
+            r.vy = Math.max(-6, Math.min(6, r.vy));
+            r.y += r.vy;
+            if (G.frame % 20 === 0) updateHUDScore(currentScore + 2);
+            if (r.y < 24 || r.y > CANVAS_H - 24) { triggerGameOver(currentScore); return; }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#E65C3C'; ctx.beginPath(); ctx.arc(r.x, r.y, 16, 0, Math.PI * 2); ctx.fill();
+        }
+        function stepGemRain() {
+            const c = G.catcher;
+            if (lrInput.left) c.x -= c.speed; if (lrInput.right) c.x += c.speed;
+            c.x = Math.max(10, Math.min(CANVAS_W - c.w - 10, c.x));
+            if (G.frame % 38 === 0) G.gems.push({ x: 30 + Math.random() * (CANVAS_W - 60), y: -15, vy: 3.4 });
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F5B882'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText('NYAWA: ' + '❤️'.repeat(G.lives), 22, 32);
+            for (let i = G.gems.length - 1; i >= 0; i--) {
+                const g = G.gems[i]; g.y += g.vy;
+                if (g.y + 10 >= c.y && g.x >= c.x && g.x <= c.x + c.w) { sfx.score(); updateHUDScore(currentScore + 15); G.gems.splice(i, 1); continue; }
+                if (g.y > CANVAS_H) { G.lives--; sfx.bomb(); G.gems.splice(i, 1); if (G.lives <= 0) { triggerGameOver(currentScore); return; } continue; }
+                ctx.fillStyle = '#5B9BC0'; ctx.beginPath(); ctx.arc(g.x, g.y, 10, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 7); ctx.fill();
+        }
+        function stepTargetShrink() {
+            G.outerR -= 0.85;
+            if (G.outerR < 10) G.outerR = 95;
+            drawNavyWaveBg();
+            ctx.strokeStyle = '#5B9BC0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(G.cx, G.cy, G.targetR, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#E65C3C'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(G.cx, G.cy, G.outerR, 0, Math.PI * 2); ctx.stroke();
+        }
+        function stepReactionLadder() {
+            G.barX += G.barDir * G.barSpeed;
+            if (G.barX > CANVAS_W - 24) G.barDir = -1; if (G.barX < 24) G.barDir = 1;
+            drawNavyWaveBg();
+            ctx.fillStyle = 'rgba(245, 184, 130, 0.35)';
+            ctx.fillRect(G.zoneX, CANVAS_H / 2 - 35, G.zoneW, 70);
+            ctx.fillStyle = '#E65C3C';
+            ctx.beginPath(); ctx.roundRect(G.barX - 6, CANVAS_H / 2 - 42, 12, 84, 6); ctx.fill();
+        }
+        function stepWaveBounce() {
+            const b = G.ball; b.x += b.vx; b.y += b.vy;
+            if (b.x - b.r < 0 || b.x + b.r > CANVAS_W) { b.vx *= -1; sfx.hit(); }
+            if (b.y - b.r < 0 || b.y + b.r > CANVAS_H) { b.vy *= -1; sfx.score(); updateHUDScore(currentScore + 10); }
+            drawNavyWaveBg();
+            ctx.fillStyle = '#F38A53'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        }
+        function spawnColorOrb() {
+            const cols = ['#E65C3C', '#F38A53', '#F5B882', '#5B9BC0'];
+            G.orbs.push({ x: 45 + Math.random() * (CANVAS_W - 90), y: 70 + Math.random() * (CANVAS_H - 120), r: 22, color: cols[Math.floor(Math.random() * cols.length)] });
+        }
+        function stepColorMix(dt) {
+            G.timeLeft -= dt; if (G.timeLeft <= 0) { triggerGameOver(currentScore, 'SESI SELESAI 🎨'); return; }
+            if (G.orbs.length < 9) spawnColorOrb();
+            drawNavyWaveBg();
+            ctx.fillStyle = '#E1E8EE'; ctx.font = '800 14px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`WAKTU: ${Math.ceil(G.timeLeft / 1000)}s`, CANVAS_W / 2, 32);
+            G.orbs.forEach(o => { ctx.fillStyle = o.color; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill(); });
+        }
+
+        /* --- DOM Game Implementations --- */
+        function initReflex() {
+            G.phase = 'waiting'; G.round = 1; renderReflexUI();
+            regTimeout(() => { if (isGameRunning) { G.phase = 'go'; G.t0 = performance.now(); sfx.jump(); renderReflexUI(); } }, 1400 + Math.random() * 2000);
+        }
+        function handleReflexTap() {
+            if (!isGameRunning || isGamePaused) return;
+            if (G.phase === 'waiting') { sfx.bomb(); G.phase = 'early'; renderReflexUI(); regTimeout(() => { if (isGameRunning) initReflex(); }, 1000); }
+            else if (G.phase === 'go') {
+                const ms = Math.max(80, Math.round(performance.now() - G.t0));
+                sfx.score(); updateHUDScore(currentScore + Math.max(15, 600 - ms));
+                G.phase = 'res'; G.ms = ms; renderReflexUI();
+                if (G.round >= 5) regTimeout(() => triggerGameOver(currentScore), 850);
+                else { G.round++; regTimeout(() => { if (isGameRunning) { G.phase = 'waiting'; renderReflexUI(); regTimeout(() => { if (isGameRunning) { G.phase = 'go'; G.t0 = performance.now(); sfx.jump(); renderReflexUI(); } }, 1200 + Math.random() * 1800); } }, 850); }
+            }
+        }
+        function renderReflexUI() {
+            const st = G.phase === 'go' ? ['bg-wave-coral text-white scale-105', 'TAP SEKARANG!', 'SECEPAT KILAT!']
+                : G.phase === 'early' ? ['bg-wave-tangerine text-white', 'KECEPATAN!', 'Tunggu sampai berubah Coral.']
+                : G.phase === 'res' ? ['bg-wave-ocean text-white', `${G.ms} ms`, `Ronde ${G.round}/5 selesai`]
+                : ['bg-wave-navy text-white', 'TUNGGU WARNA CORAL...', 'Jangan tap dulu!'];
+            domStage.innerHTML = `
+                <div class="text-xs font-extrabold text-wave-navy/70 mb-2">RONDE ${G.round} / 5</div>
+                <button onpointerdown="handleReflexTap()" class="flex-1 w-full rounded-3xl ${st[0]} transition-all flex flex-col items-center justify-center p-6 cursor-pointer shadow-xl select-none">
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl mb-2">${st[1]}</div>
+                    <div class="text-sm opacity-90 font-semibold">${st[2]}</div>
+                </button>`;
+        }
+
+        function initMemory() {
+            const icons = ['🌅', '🌊', '🦀', '🐚', '⛵', '🌴', '☀️', '🐬'];
+            G.cards = [...icons, ...icons].sort(() => Math.random() - 0.5).map((icon, i) => ({ id: i, icon, flipped: false, matched: false }));
+            G.flipped = []; G.moves = 0; G.matched = 0; G.lock = false; renderMemoryUI();
+        }
+        function flipMemoryCard(idx) {
+            if (!isGameRunning || isGamePaused || G.lock) return;
+            const c = G.cards[idx]; if (c.flipped || c.matched) return;
+            sfx.click(); c.flipped = true; G.flipped.push(idx); renderMemoryUI();
+            if (G.flipped.length === 2) {
+                G.moves++; G.lock = true; const [a, b] = G.flipped;
+                if (G.cards[a].icon === G.cards[b].icon) {
+                    regTimeout(() => {
+                        G.cards[a].matched = G.cards[b].matched = true; G.matched++; G.flipped = []; G.lock = false;
+                        sfx.score(); updateHUDScore(currentScore + 40); renderMemoryUI();
+                        if (G.matched === 8) triggerGameOver(currentScore, 'SEMUA COCOK! 🎉');
+                    }, 280);
+                } else {
+                    regTimeout(() => { G.cards[a].flipped = G.cards[b].flipped = false; G.flipped = []; G.lock = false; sfx.hit(); renderMemoryUI(); }, 550);
+                }
+            }
+        }
+        function renderMemoryUI() {
+            domStage.innerHTML = `
+                <div class="flex justify-between text-xs font-extrabold text-wave-navy mb-3"><span>COCOK: ${G.matched}/8</span><span>LANGKAH: ${G.moves}</span></div>
+                <div class="grid grid-cols-4 gap-2.5 flex-1">${G.cards.map((c, i) => `
+                    <button onclick="flipMemoryCard(${i})" class="rounded-2xl font-display font-extrabold text-2xl sm:text-3xl flex items-center justify-center cursor-pointer transition ${c.matched ? 'bg-wave-ocean text-white' : c.flipped ? 'bg-wave-apricot/40 border-2 border-wave-coral' : 'bg-wave-navy text-white/40'}">${c.flipped || c.matched ? c.icon : '?'}</button>
+                `).join('')}</div>`;
+        }
+
+        function initTicTacToe() { G.board = Array(9).fill(null); G.turn = 'X'; G.status = 'Giliran Kamu (X)'; renderTTTUI(); }
+        function checkTTTWin(b) {
+            for (const [a, c, d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+            return b.includes(null) ? null : 'DRAW';
+        }
+        function playTTTCell(i) {
+            if (!isGameRunning || G.turn !== 'X' || G.board[i]) return;
+            sfx.click(); G.board[i] = 'X';
+            let res = checkTTTWin(G.board); if (res) { finishTTTRound(res); return; }
+            G.turn = 'O'; G.status = 'Bot berpikir...'; renderTTTUI();
+            regTimeout(() => {
+                if (!isGameRunning) return;
+                const empty = G.board.map((v, idx) => v === null ? idx : null).filter(v => v !== null);
+                G.board[empty[Math.floor(Math.random() * empty.length)]] = 'O'; sfx.hit();
+                res = checkTTTWin(G.board); if (res) { finishTTTRound(res); return; }
+                G.turn = 'X'; G.status = 'Giliran Kamu (X)'; renderTTTUI();
+            }, 300);
+        }
+        function finishTTTRound(res) {
+            if (res === 'X') { sfx.score(); updateHUDScore(currentScore + 100); G.status = 'Kamu Menang! +100 🎉'; }
+            else if (res === 'O') G.status = 'Bot Menang!';
+            else { updateHUDScore(currentScore + 25); G.status = 'Seri! +25'; }
+            renderTTTUI();
+            regTimeout(() => { if (isGameRunning) { if (res === 'O') triggerGameOver(currentScore); else initTicTacToe(); } }, 900);
+        }
+        function renderTTTUI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm text-wave-navy mb-3">${G.status}</div>
+                <div class="grid grid-cols-3 gap-3 flex-1">${G.board.map((v, i) => `<button onclick="playTTTCell(${i})" class="rounded-2xl bg-wave-mist/70 border-2 border-wave-navy/10 font-display font-extrabold text-4xl flex items-center justify-center cursor-pointer ${v === 'X' ? 'text-wave-coral' : 'text-wave-ocean'}">${v || ''}</button>`).join('')}</div>`;
+        }
+
+        function initSimon() { G.seq = []; G.userIdx = 0; G.showing = false; G.lit = -1; nextSimonRound(); }
+        function nextSimonRound() {
+            G.seq.push(Math.floor(Math.random() * 4)); G.userIdx = 0; G.showing = true; renderSimonUI();
+            G.seq.forEach((pad, idx) => {
+                regTimeout(() => { if (isGameRunning) { G.lit = pad; sfx.simon(pad); renderSimonUI(); } }, 450 + idx * 600);
+                regTimeout(() => { if (isGameRunning) { G.lit = -1; renderSimonUI(); if (idx === G.seq.length - 1) { G.showing = false; renderSimonUI(); } } }, 820 + idx * 600);
+            });
+        }
+        function pressSimonPad(pad) {
+            if (!isGameRunning || isGamePaused || G.showing) return;
+            sfx.simon(pad); G.lit = pad; renderSimonUI(); regTimeout(() => { G.lit = -1; renderSimonUI(); }, 180);
+            if (pad === G.seq[G.userIdx]) {
+                G.userIdx++;
+                if (G.userIdx === G.seq.length) { updateHUDScore(currentScore + G.seq.length * 20); regTimeout(() => { if (isGameRunning) nextSimonRound(); }, 600); }
+            } else triggerGameOver(currentScore);
+        }
+        function renderSimonUI() {
+            const pads = [['CORAL','bg-wave-coral'],['TANGERINE','bg-wave-tangerine'],['OCEAN','bg-wave-ocean'],['NAVY','bg-wave-navy']];
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-xs text-wave-navy mb-3">${G.showing ? '👀 PERHATIKAN...' : `👆 GILIRANMU (${G.userIdx}/${G.seq.length})`}</div>
+                <div class="grid grid-cols-2 gap-3.5 flex-1">${pads.map(([n, bg], i) => `<button onpointerdown="pressSimonPad(${i})" class="rounded-3xl ${bg} text-white font-display font-extrabold text-lg flex items-center justify-center cursor-pointer ${G.lit === i ? 'ring-4 ring-wave-apricot scale-95' : ''}">${n}</button>`).join('')}</div>`;
+        }
+
+        function initMath() {
+            G.timeLeft = 45; G.streak = 0; nextMathQ();
+            regInterval(() => { if (isGameRunning && !isGamePaused) { G.timeLeft--; if (G.timeLeft <= 0) triggerGameOver(currentScore, 'WAKTU HABIS!'); else renderMathUI(); } }, 1000);
+        }
+        function nextMathQ() {
+            const a = Math.floor(Math.random() * 12) + 2, b = Math.floor(Math.random() * 10) + 2, mul = Math.random() < 0.4;
+            G.q = mul ? `${a} × ${b}` : `${a + b} - ${b}`;
+            G.ans = mul ? a * b : a;
+            const opts = new Set([G.ans]); while (opts.size < 4) opts.add(G.ans + Math.floor(Math.random() * 9) - 4 || G.ans + 2);
+            G.options = [...opts].sort(() => Math.random() - 0.5); renderMathUI();
+        }
+        function answerMath(v) {
+            if (!isGameRunning || isGamePaused) return;
+            if (v === G.ans) { sfx.score(); G.streak++; updateHUDScore(currentScore + 15 + G.streak * 5); }
+            else { sfx.bomb(); G.streak = 0; }
+            nextMathQ();
+        }
+        function renderMathUI() {
+            domStage.innerHTML = `<div class="flex justify-between text-xs font-extrabold text-wave-navy"><span>KOMBO x${G.streak}</span><span>SISA: ${G.timeLeft}s</span></div>
+                <div class="my-auto text-center font-display font-extrabold text-5xl text-wave-navy py-6">${G.q}</div>
+                <div class="grid grid-cols-2 gap-3">${G.options.map(o => `<button onclick="answerMath(${o})" class="py-4 rounded-2xl bg-wave-navy hover:bg-wave-coral text-white font-display font-extrabold text-2xl cursor-pointer">${o}</button>`).join('')}</div>`;
+        }
+
+        function initMines() {
+            const size = 8, total = 10;
+            G.grid = Array.from({ length: size }, (_, r) => Array.from({ length: size }, (_, c) => ({ r, c, mine: false, open: false, flag: false, count: 0 })));
+            let p = 0; while (p < total) { const r = Math.floor(Math.random() * size), c = Math.floor(Math.random() * size); if (!G.grid[r][c].mine) { G.grid[r][c].mine = true; p++; } }
+            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+                let cnt = 0; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (G.grid[r+dr]?.[c+dc]?.mine) cnt++;
+                G.grid[r][c].count = cnt;
+            }
+            G.flagMode = false; renderMinesUI();
+        }
+        function clickMineCell(r, c) {
+            if (!isGameRunning || isGamePaused) return;
+            const cell = G.grid[r][c]; if (cell.open) return;
+            if (G.flagMode) { sfx.click(); cell.flag = !cell.flag; renderMinesUI(); return; }
+            if (cell.flag) return;
+            if (cell.mine) { G.grid.flat().forEach(x => { if (x.mine) x.open = true; }); renderMinesUI(); regTimeout(() => triggerGameOver(currentScore, 'KENA RANJAU! 💥'), 500); return; }
+            revealMine(r, c); sfx.score();
+            const safe = G.grid.flat().filter(x => x.open && !x.mine).length;
+            updateHUDScore(safe * 10); renderMinesUI();
+            if (safe === 54) triggerGameOver(currentScore + 200, 'MENANG! 🏆');
+        }
+        function revealMine(r, c) {
+            const cell = G.grid[r]?.[c]; if (!cell || cell.open || cell.flag || cell.mine) return;
+            cell.open = true; if (cell.count === 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) revealMine(r + dr, c + dc);
+        }
+        function renderMinesUI() {
+            domStage.innerHTML = `<div class="flex justify-between items-center mb-2.5"><span class="text-xs font-extrabold">💣 10 RANJAU</span><button onclick="G.flagMode=!G.flagMode;renderMinesUI()" class="px-3 py-1 rounded-full text-xs font-extrabold text-white cursor-pointer ${G.flagMode ? 'bg-wave-coral' : 'bg-wave-navy'}">${G.flagMode ? '🚩 Bendera ON' : '⛏️ Gali ON'}</button></div>
+                <div class="grid grid-cols-8 gap-1.5 flex-1">${G.grid.flat().map(cell => `<button onclick="clickMineCell(${cell.r},${cell.c})" class="rounded-lg font-display font-extrabold text-sm flex items-center justify-center cursor-pointer ${cell.open ? (cell.mine ? 'bg-wave-coral text-white' : 'bg-wave-mist/80') : 'bg-wave-ocean text-white'}">${cell.open ? (cell.mine ? '💥' : (cell.count || '')) : (cell.flag ? '🚩' : '')}</button>`).join('')}</div>`;
+        }
+
+        function initColorMatch() {
+            G.timeLeft = 35; nextCM();
+            regInterval(() => { if (isGameRunning && !isGamePaused) { G.timeLeft--; if (G.timeLeft <= 0) triggerGameOver(currentScore, 'WAKTU HABIS!'); else renderCMUI(); } }, 1000);
+        }
+        function nextCM() {
+            const list = [['CORAL','#E65C3C'],['BIRU','#3B78A1'],['ORANYE','#F38A53'],['NAVY','#162B4D']];
+            const w = list[Math.floor(Math.random() * 4)], match = Math.random() < 0.5;
+            const ink = match ? w : list.filter(x => x[0] !== w[0])[Math.floor(Math.random() * 3)];
+            G.word = w[0]; G.ink = ink[1]; G.match = match; renderCMUI();
+        }
+        function answerCM(val) { if (isGameRunning && !isGamePaused) { if (val === G.match) { sfx.score(); updateHUDScore(currentScore + 15); nextCM(); } else triggerGameOver(currentScore); } }
+        function renderCMUI() {
+            domStage.innerHTML = `<div class="flex justify-between text-xs font-extrabold"><span>KATA & TINTA</span><span>${G.timeLeft}s</span></div>
+                <div class="my-auto text-center font-display font-extrabold text-5xl py-8" style="color:${G.ink}">${G.word}</div>
+                <div class="grid grid-cols-2 gap-3"><button onclick="answerCM(false)" class="py-4 rounded-2xl bg-wave-coral text-white font-display font-extrabold text-lg cursor-pointer">✕ BEDA</button><button onclick="answerCM(true)" class="py-4 rounded-2xl bg-wave-ocean text-white font-display font-extrabold text-lg cursor-pointer">✓ SAMA</button></div>`;
+        }
+
+        function initTyping() {
+            G.words = ['SANTUY','GABUT','GASKEUN','MANTAP','OMBAK','SENJA','PANTAI','ARCADE','JUARA','KILAT','REKOR','CHILL'];
+            G.timeLeft = 40;
+            G.word = G.words[Math.floor(Math.random() * G.words.length)];
+            renderTypingUI();
+            regInterval(() => {
+                if (isGameRunning && !isGamePaused) {
+                    G.timeLeft--;
+                    if (G.timeLeft <= 0) triggerGameOver(currentScore, 'WAKTU HABIS!');
+                    else {
+                        const el = document.getElementById('t-timer');
+                        if (el) el.textContent = G.timeLeft + 's';
+                    }
+                }
+            }, 1000);
+        }
+        function handleTypingInput(val) {
+            if (!isGameRunning || isGamePaused) return;
+            if (val.toUpperCase().trim() === G.word) {
+                sfx.score();
+                updateHUDScore(currentScore + 50);
+                const pool = G.words.filter(w => w !== G.word);
+                G.word = pool[Math.floor(Math.random() * pool.length)];
+                renderTypingUI();
+                const inp = document.getElementById('typing-box');
+                if (inp) inp.focus();
+            }
+        }
+        function renderTypingUI() {
+            domStage.innerHTML = `
+                <div class="flex justify-between text-xs font-extrabold">
+                    <span>KETIK KATA</span>
+                    <span id="t-timer" class="text-wave-coral">${G.timeLeft}s</span>
+                </div>
+                <div class="my-auto text-center py-6">
+                    <span class="px-6 py-4 rounded-3xl bg-wave-navy text-wave-apricot font-display font-extrabold text-3xl sm:text-4xl tracking-widest inline-block">
+                        ${G.word}
+                    </span>
+                </div>
+                <input
+                    id="typing-box"
+                    oninput="handleTypingInput(this.value)"
+                    placeholder="Ketik kata di atas..."
+                    class="w-full py-3.5 px-4 rounded-2xl bg-wave-mist/80 border-2 border-wave-navy/20 text-center font-display font-extrabold text-xl uppercase focus:outline-none focus:border-wave-coral"
+                />
+            `;
+        }
+
+        function initConnect4() { G.grid = Array.from({ length: 6 }, () => Array(7).fill(0)); G.turn = 1; G.msg = 'Giliran Kamu (Coral)'; renderC4UI(); }
+        function dropC4(col) {
+            if (!isGameRunning || isGamePaused || G.turn !== 1) return;
+            const r = freeC4Row(col); if (r === -1) return;
+            sfx.click(); G.grid[r][col] = 1;
+            if (winC4(1)) { updateHUDScore(currentScore + 150); renderC4UI(); regTimeout(() => triggerGameOver(currentScore, 'KAMU MENANG! 🏆'), 450); return; }
+            G.turn = 2; G.msg = 'Bot bermain...'; renderC4UI();
+            regTimeout(() => {
+                if (!isGameRunning) return;
+                const cols = [0,1,2,3,4,5,6].filter(c => freeC4Row(c) !== -1);
+                if (!cols.length) { triggerGameOver(currentScore + 50, 'SERI!'); return; }
+                const ac = cols[Math.floor(Math.random() * cols.length)]; G.grid[freeC4Row(ac)][ac] = 2; sfx.hit();
+                if (winC4(2)) { renderC4UI(); regTimeout(() => triggerGameOver(currentScore, 'BOT MENANG!'), 450); return; }
+                G.turn = 1; G.msg = 'Giliran Kamu (Coral)'; renderC4UI();
+            }, 300);
+        }
+        function freeC4Row(c) { for (let r = 5; r >= 0; r--) if (G.grid[r][c] === 0) return r; return -1; }
+        function winC4(p) {
+            const g = G.grid;
+            for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+                if (c <= 3 && g[r][c]===p && g[r][c+1]===p && g[r][c+2]===p && g[r][c+3]===p) return true;
+                if (r <= 2 && g[r][c]===p && g[r+1][c]===p && g[r+2][c]===p && g[r+3][c]===p) return true;
+                if (r <= 2 && c <= 3 && g[r][c]===p && g[r+1][c+1]===p && g[r+2][c+2]===p && g[r+3][c+3]===p) return true;
+                if (r >= 3 && c <= 3 && g[r][c]===p && g[r-1][c+1]===p && g[r-2][c+2]===p && g[r-3][c+3]===p) return true;
+            }
+            return false;
+        }
+        function renderC4UI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-2.5">${G.msg}</div>
+                <div class="bg-wave-navy p-2.5 rounded-2xl grid grid-cols-7 gap-1.5 flex-1">${G.grid.map((row, r) => row.map((v, c) => `<button onclick="dropC4(${c})" class="rounded-full aspect-square cursor-pointer ${v===1?'bg-wave-coral':v===2?'bg-wave-apricot':'bg-wave-deep'}"></button>`).join('')).join('')}</div>`;
+        }
+
+        // --- MABAR DOM GAMES ---
+        function initMabarSumo() { G.pos = 50; G.timeLeft = 20; renderSumoUI(); regInterval(() => { if (isGameRunning && !isGamePaused) { G.timeLeft--; if (G.timeLeft <= 0) triggerGameOver(Math.max(G.pos, 100 - G.pos) * 5, G.pos > 50 ? 'P1 MENANG! 🤼' : G.pos < 50 ? 'P2 MENANG! 🤼' : 'SERI!'); else renderSumoUI(); } }, 1000); }
+        function pushSumo(p) { if (!isGameRunning || isGamePaused) return; sfx.click(); G.pos = Math.max(5, Math.min(95, G.pos + (p === 1 ? 4 : -4))); updateHUDScore(Math.abs(G.pos - 50) * 10); renderSumoUI(); if (G.pos >= 92) triggerGameOver(500, 'P1 MENANG TELAK! 🏆'); if (G.pos <= 8) triggerGameOver(500, 'P2 MENANG TELAK! 🏆'); }
+        function renderSumoUI() {
+            domStage.innerHTML = `<div class="flex justify-between text-xs font-extrabold"><span>P1 (CORAL)</span><span>WAKTU: ${G.timeLeft}s</span><span>P2 (OCEAN)</span></div>
+                <div class="my-auto py-4"><div class="h-8 rounded-full bg-wave-ocean overflow-hidden relative"><div class="h-full bg-wave-coral transition-all" style="width:${G.pos}%"></div></div><div class="text-center font-display font-extrabold text-2xl mt-2">${G.pos}% P1 — ${100-G.pos}% P2</div></div>
+                <div class="grid grid-cols-2 gap-3"><button onpointerdown="pushSumo(1)" class="py-5 rounded-2xl bg-wave-coral text-white font-display font-extrabold text-lg cursor-pointer">TAP P1 (Q)</button><button onpointerdown="pushSumo(2)" class="py-5 rounded-2xl bg-wave-ocean text-white font-display font-extrabold text-lg cursor-pointer">TAP P2 (P)</button></div>`;
+        }
+
+        function initMabarReflex() {
+            G.ready = false; G.p1 = 0; G.p2 = 0; renderMabarReflexUI();
+            regTimeout(() => { if (isGameRunning) { G.ready = true; sfx.jump(); renderMabarReflexUI(); } }, 1200 + Math.random() * 2000);
+        }
+        function tapMabarReflex(p) {
+            if (!isGameRunning || isGamePaused || !G.ready) return;
+            G.ready = false; sfx.score();
+            if (p === 1) G.p1++; else G.p2++;
+            updateHUDScore((G.p1 + G.p2) * 50);
+            if (G.p1 >= 3 || G.p2 >= 3) { triggerGameOver(Math.max(G.p1, G.p2) * 50, (G.p1 >= 3 ? 'P1' : 'P2') + ' JUARA REFLEK! ⚡'); return; }
+            renderMabarReflexUI();
+            regTimeout(() => { if (isGameRunning) { G.ready = true; sfx.jump(); renderMabarReflexUI(); } }, 1100 + Math.random() * 1800);
+        }
+        function renderMabarReflexUI() {
+            domStage.innerHTML = `<div class="flex justify-between font-display font-extrabold text-base mb-2"><span class="text-wave-coral">P1: ${G.p1}/3</span><span class="text-wave-ocean">P2: ${G.p2}/3</span></div>
+                <div class="my-auto py-8 text-center rounded-3xl ${G.ready ? 'bg-wave-coral text-white' : 'bg-wave-navy text-white/80'}"><div class="font-display font-extrabold text-3xl">${G.ready ? 'TAP SEKARANG!' : 'TUNGGU SINYAL...'}</div></div>
+                <div class="grid grid-cols-2 gap-3"><button onpointerdown="tapMabarReflex(1)" class="py-5 rounded-2xl bg-wave-coral text-white font-display font-extrabold cursor-pointer">P1 (F)</button><button onpointerdown="tapMabarReflex(2)" class="py-5 rounded-2xl bg-wave-ocean text-white font-display font-extrabold cursor-pointer">P2 (J)</button></div>`;
+        }
+
+        function initMabarTTT() { G.board = Array(9).fill(null); G.turn = 'X'; renderMabarTTTUI(); }
+        function playMabarTTT(i) {
+            if (!isGameRunning || G.board[i]) return;
+            sfx.click(); G.board[i] = G.turn;
+            const w = checkTTTWin(G.board);
+            if (w) { updateHUDScore(currentScore + 100); renderMabarTTTUI(); regTimeout(() => triggerGameOver(currentScore, w === 'DRAW' ? 'SERI!' : `${w === 'X' ? 'P1 (X)' : 'P2 (O)'} MENANG! 🏆`), 500); return; }
+            G.turn = G.turn === 'X' ? 'O' : 'X'; renderMabarTTTUI();
+        }
+        function renderMabarTTTUI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-3">Giliran: ${G.turn === 'X' ? 'Pemain 1 (X)' : 'Pemain 2 (O)'}</div>
+                <div class="grid grid-cols-3 gap-3 flex-1">${G.board.map((v, i) => `<button onclick="playMabarTTT(${i})" class="rounded-2xl bg-wave-mist/70 border-2 border-wave-navy/10 font-display font-extrabold text-4xl flex items-center justify-center cursor-pointer ${v==='X'?'text-wave-coral':'text-wave-ocean'}">${v||''}</button>`).join('')}</div>`;
+        }
+
+        function initMabarC4() { G.grid = Array.from({ length: 6 }, () => Array(7).fill(0)); G.turn = 1; renderMabarC4UI(); }
+        function playMabarC4(c) {
+            if (!isGameRunning) return;
+            const r = freeC4Row(c); if (r === -1) return;
+            sfx.click(); G.grid[r][c] = G.turn;
+            if (winC4(G.turn)) { updateHUDScore(currentScore + 150); renderMabarC4UI(); regTimeout(() => triggerGameOver(currentScore, `PEMAIN ${G.turn} MENANG! 🏆`), 450); return; }
+            G.turn = G.turn === 1 ? 2 : 1; renderMabarC4UI();
+        }
+        function renderMabarC4UI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-2.5">Giliran Pemain ${G.turn} (${G.turn===1?'Coral':'Apricot'})</div>
+                <div class="bg-wave-navy p-2.5 rounded-2xl grid grid-cols-7 gap-1.5 flex-1">${G.grid.map((row, r) => row.map((v, c) => `<button onclick="playMabarC4(${c})" class="rounded-full aspect-square cursor-pointer ${v===1?'bg-wave-coral':v===2?'bg-wave-apricot':'bg-wave-deep'}"></button>`).join('')).join('')}</div>`;
+        }
+
+        function initMabarRPS() { G.c1 = null; G.c2 = null; G.res = null; renderRPSUI(); }
+        function pickRPS(p, move) { if (!isGameRunning) return; sfx.click(); if (p === 1) G.c1 = move; else G.c2 = move; renderRPSUI(); }
+        function revealRPS() {
+            if (!G.c1 || !G.c2) { showToast('Keduanya harus pilih dulu!'); return; }
+            const beats = { '✊':'✌️', '✌️':'✋', '✋':'✊' };
+            if (G.c1 === G.c2) G.res = 'SERI!';
+            else if (beats[G.c1] === G.c2) { G.res = 'P1 MENANG! 🎉'; updateHUDScore(currentScore + 50); }
+            else { G.res = 'P2 MENANG! 🎉'; updateHUDScore(currentScore + 50); }
+            sfx.score(); renderRPSUI();
+        }
+        function renderRPSUI() {
+            const moves = ['✊', '✋', '✌️'];
+            domStage.innerHTML = `<div class="space-y-4 my-auto text-center">
+                <div><div class="text-xs font-extrabold mb-1.5">P1 ${G.c1 ? '(Sudah Pilih)' : '(Belum)'}</div><div class="flex justify-center gap-2">${moves.map(m => `<button onclick="pickRPS(1,'${m}')" class="px-4 py-2.5 rounded-2xl bg-wave-coral text-white text-2xl cursor-pointer">${m}</button>`).join('')}</div></div>
+                <div><div class="text-xs font-extrabold mb-1.5">P2 ${G.c2 ? '(Sudah Pilih)' : '(Belum)'}</div><div class="flex justify-center gap-2">${moves.map(m => `<button onclick="pickRPS(2,'${m}')" class="px-4 py-2.5 rounded-2xl bg-wave-ocean text-white text-2xl cursor-pointer">${m}</button>`).join('')}</div></div>
+                ${G.res ? `<div class="font-display font-extrabold text-2xl text-wave-coral">${G.c1} vs ${G.c2} → ${G.res}</div><button onclick="initMabarRPS()" class="px-5 py-2 rounded-full bg-wave-navy text-white text-xs font-bold cursor-pointer">Ronde Berikutnya</button>`
+                : `<button onclick="revealRPS()" class="px-6 py-3 rounded-full bg-wave-navy text-white font-display font-extrabold text-sm cursor-pointer">BUKA HASIL!</button>`}
+            </div>`;
+        }
+
+        function initMabarGrid() { G.cells = Array(25).fill(0); G.timeLeft = 20; renderMabarGridUI(); regInterval(() => { if (isGameRunning && !isGamePaused) { G.timeLeft--; if (G.timeLeft <= 0) { const c1 = G.cells.filter(x=>x===1).length, c2 = G.cells.filter(x=>x===2).length; triggerGameOver(Math.max(c1,c2)*20, c1>c2?'P1 MENANG! 🏆':c2>c1?'P2 MENANG! 🏆':'SERI!'); } else renderMabarGridUI(); } }, 1000); }
+        function captureGridCell(i, p) { if (!isGameRunning || isGamePaused) return; sfx.click(); G.cells[i] = p; updateHUDScore(Math.max(G.cells.filter(x=>x===1).length, G.cells.filter(x=>x===2).length) * 20); renderMabarGridUI(); }
+        function renderMabarGridUI() {
+            const c1 = G.cells.filter(x=>x===1).length, c2 = G.cells.filter(x=>x===2).length;
+            domStage.innerHTML = `<div class="flex justify-between text-xs font-extrabold mb-2"><span class="text-wave-coral">P1: ${c1}</span><span>WAKTU: ${G.timeLeft}s</span><span class="text-wave-ocean">P2: ${c2}</span></div>
+                <div class="grid grid-cols-5 gap-1.5 flex-1 mb-2">${G.cells.map((v, i) => `<button onclick="captureGridCell(${i}, 1)" oncontextmenu="event.preventDefault();captureGridCell(${i}, 2)" class="rounded-xl cursor-pointer ${v===1?'bg-wave-coral':v===2?'bg-wave-ocean':'bg-wave-mist'}"></button>`).join('')}</div>
+                <div class="grid grid-cols-2 gap-2"><button onclick="captureGridCell(Math.floor(Math.random()*25),1)" class="py-2 rounded-xl bg-wave-coral text-white text-xs font-extrabold cursor-pointer">Klaim Acak P1</button><button onclick="captureGridCell(Math.floor(Math.random()*25),2)" class="py-2 rounded-xl bg-wave-ocean text-white text-xs font-extrabold cursor-pointer">Klaim Acak P2</button></div>`;
+        }
+
+        function initMabarBomb() { G.holder = 1; G.timer = 12; renderBombUI(); regInterval(() => { if (isGameRunning && !isGamePaused) { G.timer--; if (G.timer <= 0) triggerGameOver(currentScore + 100, `BOOM! PEMAIN ${G.holder} KENA! 🧨`); else renderBombUI(); } }, 1000); }
+        function passBomb() { if (!isGameRunning || isGamePaused) return; sfx.jump(); G.holder = G.holder === 1 ? 2 : 1; updateHUDScore(currentScore + 15); renderBombUI(); }
+        function renderBombUI() {
+            domStage.innerHTML = `<div class="my-auto text-center space-y-4"><div class="text-6xl">🧨</div><div class="font-display font-extrabold text-3xl text-wave-coral">MELEDAK DALAM ${G.timer}s!</div><div class="font-bold text-base">Pegang Bom: <span class="px-3 py-1 rounded-full bg-wave-navy text-white">PEMAIN ${G.holder}</span></div><button onclick="passBomb()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-wave-coral to-wave-tangerine text-white font-display font-extrabold text-lg cursor-pointer shadow-lg">OPER BOM SEKARANG!</button></div>`;
+        }
+
+        // --- MORE DOM GAMES ---
+        function initBreatheFlow() {
+            G.phase = 0; renderBreatheUI();
+            regInterval(() => { if (isGameRunning && !isGamePaused) { G.phase = (G.phase + 1) % 3; updateHUDScore(currentScore + 10); renderBreatheUI(); } }, 2400);
+        }
+        function renderBreatheUI() {
+            const labels = [['Tarik Napas Pelan...', 'scale-110 bg-wave-coral'], ['Tahan Lembut...', 'scale-105 bg-wave-tangerine'], ['Hembuskan Santai...', 'scale-90 bg-wave-ocean']];
+            const [lbl, cls] = labels[G.phase];
+            domStage.innerHTML = `<div class="my-auto flex flex-col items-center justify-center"><div class="w-44 h-44 rounded-full ${cls} text-white flex items-center justify-center text-center p-4 font-display font-extrabold text-lg transition-all duration-1000 shadow-xl">${lbl}</div></div>`;
+        }
+
+        function initHiLoCard() { G.curr = Math.floor(Math.random() * 11) + 2; renderHiLoUI(); }
+        function guessHiLo(dir) {
+            if (!isGameRunning) return;
+            const next = Math.floor(Math.random() * 13) + 1;
+            const win = (dir === 'HI' && next >= G.curr) || (dir === 'LO' && next <= G.curr);
+            G.curr = next;
+            if (win) { sfx.score(); updateHUDScore(currentScore + 25); renderHiLoUI(); }
+            else triggerGameOver(currentScore);
+        }
+        function renderHiLoUI() {
+            domStage.innerHTML = `<div class="my-auto text-center space-y-5"><div class="text-xs font-extrabold">KARTU SAAT INI</div><div class="inline-block px-10 py-8 rounded-3xl bg-wave-navy text-wave-apricot font-display font-extrabold text-6xl shadow-lg">${G.curr}</div><div class="grid grid-cols-2 gap-3"><button onclick="guessHiLo('LO')" class="py-4 rounded-2xl bg-wave-ocean text-white font-display font-extrabold cursor-pointer">↓ LEBIH RENDAH</button><button onclick="guessHiLo('HI')" class="py-4 rounded-2xl bg-wave-coral text-white font-display font-extrabold cursor-pointer">↑ LEBIH TINGGI</button></div></div>`;
+        }
+
+        function initWordUnscramble() {
+            const bank = ['LAUT', 'SENJA', 'PANTAI', 'OMBAK', 'SURYA', 'KORAL'];
+            G.target = bank[Math.floor(Math.random() * bank.length)];
+            G.letters = G.target.split('').sort(() => Math.random() - 0.5);
+            G.picked = []; renderUnscrambleUI();
+        }
+        function pickUnscrambleLetter(idx) {
+            if (G.picked.includes(idx)) return;
+            sfx.click(); G.picked.push(idx);
+            const built = G.picked.map(i => G.letters[i]).join('');
+            if (built === G.target) { sfx.score(); updateHUDScore(currentScore + 50); regTimeout(() => { if (isGameRunning) initWordUnscramble(); }, 450); }
+            else if (built.length === G.target.length) { sfx.bomb(); G.picked = []; }
+            renderUnscrambleUI();
+        }
+        function renderUnscrambleUI() {
+            domStage.innerHTML = `<div class="my-auto text-center space-y-5"><div class="text-xs font-extrabold">SUSUN KATA TEMA PANTAI</div><div class="font-display font-extrabold text-3xl text-wave-coral min-h-[40px]">${G.picked.map(i=>G.letters[i]).join(' ') || '...'}</div><div class="flex justify-center gap-2">${G.letters.map((ch, i) => `<button onclick="pickUnscrambleLetter(${i})" class="w-12 h-12 rounded-2xl font-display font-extrabold text-xl cursor-pointer ${G.picked.includes(i)?'bg-wave-mist text-wave-navy/40':'bg-wave-navy text-white'}">${ch}</button>`).join('')}</div><button onclick="G.picked=[];renderUnscrambleUI()" class="text-xs font-bold underline cursor-pointer">Reset Huruf</button></div>`;
+        }
+
+        function initNumberGuess() { G.secret = Math.floor(Math.random() * 50) + 1; G.tries = 0; G.hint = 'Tebak angka 1 sampai 50!'; renderNumGuessUI(); }
+        function submitNumGuess() {
+            const val = parseInt(document.getElementById('ng-inp').value, 10);
+            if (isNaN(val)) return;
+            G.tries++;
+            if (val === G.secret) { sfx.win(); updateHUDScore(Math.max(50, 250 - G.tries * 25)); triggerGameOver(currentScore, 'KETEMU! 🎯'); }
+            else { sfx.hit(); G.hint = val < G.secret ? `Terlalu kecil! (${val} < ?)` : `Terlalu besar! (${val} > ?)`; renderNumGuessUI(); }
+        }
+        function renderNumGuessUI() {
+            domStage.innerHTML = `<div class="my-auto text-center space-y-4"><div class="font-display font-extrabold text-xl text-wave-navy">${G.hint}</div><div class="text-xs font-bold text-wave-ocean">Percobaan: ${G.tries}</div><input id="ng-inp" type="number" min="1" max="50" class="w-32 py-3 rounded-2xl bg-wave-mist border-2 border-wave-navy/20 text-center font-display font-extrabold text-2xl"/><br><button onclick="submitNumGuess()" class="px-6 py-3 rounded-2xl bg-wave-coral text-white font-display font-extrabold cursor-pointer">TEBAK</button></div>`;
+        }
+
+        function initLightsOut() { G.lights = Array(9).fill(false); G.lights[0] = true; G.lights[4] = true; renderLightsUI(); }
+        function toggleLight(idx) {
+            sfx.click();
+            const r = Math.floor(idx / 3), c = idx % 3;
+            [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) G.lights[nr * 3 + nc] = !G.lights[nr * 3 + nc];
+            });
+            updateHUDScore(currentScore + 10); renderLightsUI();
+            if (G.lights.every(Boolean)) triggerGameOver(currentScore + 150, 'SEMUA NYALA! 💡');
+        }
+        function renderLightsUI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-3">Nyalakan Semua 9 Lampu!</div><div class="grid grid-cols-3 gap-3 flex-1">${G.lights.map((on, i) => `<button onclick="toggleLight(${i})" class="rounded-2xl font-display font-extrabold text-2xl cursor-pointer ${on?'bg-wave-tangerine text-white shadow-lg':'bg-wave-navy text-white/40'}">${on?'💡':'○'}</button>`).join('')}</div>`;
+        }
+
+        function initPairSum10() {
+            const pairs = [[2,8],[3,7],[4,6],[1,9],[5,5],[6,4]];
+            const chosen = pairs[Math.floor(Math.random() * pairs.length)];
+            G.tiles = [...chosen, 2, 7, 1, 8, 3, 6].sort(() => Math.random() - 0.5);
+            G.sel = []; renderSum10UI();
+        }
+        function pickSum10(i) {
+            if (G.sel.includes(i)) return;
+            sfx.click(); G.sel.push(i);
+            if (G.sel.length === 2) {
+                if (G.tiles[G.sel[0]] + G.tiles[G.sel[1]] === 10) { sfx.score(); updateHUDScore(currentScore + 30); initPairSum10(); return; }
+                else { sfx.hit(); G.sel = []; }
+            }
+            renderSum10UI();
+        }
+        function renderSum10UI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-3">Pilih 2 Angka Berjumlah = 10</div><div class="grid grid-cols-4 gap-2.5 flex-1">${G.tiles.map((n, i) => `<button onclick="pickSum10(${i})" class="rounded-2xl font-display font-extrabold text-2xl cursor-pointer ${G.sel.includes(i)?'bg-wave-coral text-white':'bg-wave-navy text-wave-apricot'}">${n}</button>`).join('')}</div>`;
+        }
+
+        function initPatternNext() { nextPatternRound(); }
+        function nextPatternRound() {
+            const start = Math.floor(Math.random() * 10) + 1, step = Math.floor(Math.random() * 4) + 2;
+            G.seq = [start, start + step, start + step * 2];
+            G.ans = start + step * 3;
+            const opts = new Set([G.ans, G.ans + step, G.ans - 1, G.ans + 2]);
+            G.opts = [...opts].sort(() => Math.random() - 0.5); renderPatternUI();
+        }
+        function checkPattern(v) { if (v === G.ans) { sfx.score(); updateHUDScore(currentScore + 25); nextPatternRound(); } else triggerGameOver(currentScore); }
+        function renderPatternUI() {
+            domStage.innerHTML = `<div class="my-auto text-center space-y-5"><div class="text-xs font-extrabold">LANJUTKAN POLA ANGKA</div><div class="font-display font-extrabold text-3xl text-wave-navy">${G.seq.join('  →  ')}  →  ?</div><div class="grid grid-cols-2 gap-3">${G.opts.map(o => `<button onclick="checkPattern(${o})" class="py-4 rounded-2xl bg-wave-ocean text-white font-display font-extrabold text-2xl cursor-pointer">${o}</button>`).join('')}</div></div>`;
+        }
+
+        function initSpeedTap10s() {
+            G.t = 10; renderTap10UI();
+            regInterval(() => { if (isGameRunning && !isGamePaused) { G.t--; if (G.t <= 0) triggerGameOver(currentScore, 'WAKTU 10s HABIS! 🔥'); else renderTap10UI(); } }, 1000);
+        }
+        function renderTap10UI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-2">SISA WAKTU: ${G.t}s</div><button onpointerdown="if(isGameRunning){sfx.click();updateHUDScore(currentScore+1);renderTap10UI();}" class="flex-1 w-full rounded-3xl bg-gradient-to-br from-wave-coral to-wave-tangerine text-white font-display font-extrabold text-3xl cursor-pointer shadow-xl select-none">TAP SECEPATNYA!</button>`;
+        }
+
+        function initOddEmoji() { nextOddRound(); }
+        function nextOddRound() {
+            const pairs = [['🌊','💧'],['🦀','🦞'],['☀️','🌞'],['🌴','🌵']];
+            const [common, odd] = pairs[Math.floor(Math.random() * pairs.length)];
+            G.oddIdx = Math.floor(Math.random() * 16);
+            G.grid = Array(16).fill(common); G.grid[G.oddIdx] = odd; renderOddUI();
+        }
+        function pickOdd(i) { if (i === G.oddIdx) { sfx.score(); updateHUDScore(currentScore + 20); nextOddRound(); } else { sfx.bomb(); triggerGameOver(currentScore); } }
+        function renderOddUI() {
+            domStage.innerHTML = `<div class="text-center font-display font-extrabold text-sm mb-2.5">Temukan Emoji Yang Berbeda!</div><div class="grid grid-cols-4 gap-2 flex-1">${G.grid.map((em, i) => `<button onclick="pickOdd(${i})" class="rounded-2xl bg-wave-mist/80 text-3xl flex items-center justify-center cursor-pointer">${em}</button>`).join('')}</div>`;
+        }
+
+        /* ==========================================================================
+           8. INPUT LISTENERS (KEYBOARD, MOUSE, TOUCH, SWIPE)
+           ========================================================================== */
+        G.keys = {};
+        window.addEventListener('keydown', (e) => {
+            if (!activeGameId) return;
+            const k = e.key.toLowerCase();
+            if (k === 'p' && isGameRunning && activeGameId !== 'mabar_sumo' && document.activeElement?.id !== 'typing-box') {
+                togglePauseGame(); return;
+            }
+            if (!isGameRunning || isGamePaused) return;
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key) && document.activeElement?.id !== 'typing-box') e.preventDefault();
+
+            if (k === 'a') G.keys.a = true;
+            if (k === 'd') G.keys.d = true;
+            if (e.key === 'ArrowLeft') G.keys.left = true;
+            if (e.key === 'ArrowRight') G.keys.right = true;
+
+            if (activeGameId === 'mabar_sumo') {
+                if (k === 'q') pushSumo(1);
+                if (k === 'p') pushSumo(2);
+            } else if (activeGameId === 'mabar_reflex') {
+                if (k === 'f') tapMabarReflex(1);
+                if (k === 'j') tapMabarReflex(2);
+            } else if (activeGameId === 'snake') {
+                if (e.key === 'ArrowUp' || k === 'w') setSnakeDir(0, -1);
+                if (e.key === 'ArrowDown' || k === 's') setSnakeDir(0, 1);
+                if (e.key === 'ArrowLeft' || k === 'a') setSnakeDir(-1, 0);
+                if (e.key === 'ArrowRight' || k === 'd') setSnakeDir(1, 0);
+            } else if (activeGameId === 'game2048') {
+                if (e.key === 'ArrowUp' || k === 'w') move2048('UP');
+                if (e.key === 'ArrowDown' || k === 's') move2048('DOWN');
+                if (e.key === 'ArrowLeft' || k === 'a') move2048('LEFT');
+                if (e.key === 'ArrowRight' || k === 'd') move2048('RIGHT');
+            } else if (activeGameId === 'flappy') {
+                if (e.key === ' ' || e.key === 'ArrowUp') flappyJump();
+            } else if (activeGameId === 'dino') {
+                if (e.key === ' ' || e.key === 'ArrowUp') dinoJump();
+            } else if (activeGameId === 'stack') {
+                if (e.key === ' ') dropStackBlock();
+            } else if (activeGameId === 'reaction_ladder') {
+                if (e.key === ' ') checkReactionLadderHit();
+            } else if (['brick', 'meteor', 'gem_rain'].includes(activeGameId)) {
+                if (e.key === 'ArrowLeft' || k === 'a') lrInput.left = true;
+                if (e.key === 'ArrowRight' || k === 'd') lrInput.right = true;
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const k = e.key.toLowerCase();
+            if (k === 'a') G.keys.a = false;
+            if (k === 'd') G.keys.d = false;
+            if (e.key === 'ArrowLeft') G.keys.left = false;
+            if (e.key === 'ArrowRight') G.keys.right = false;
+            if (['brick', 'meteor', 'gem_rain'].includes(activeGameId)) {
+                if (e.key === 'ArrowLeft' || k === 'a') lrInput.left = false;
+                if (e.key === 'ArrowRight' || k === 'd') lrInput.right = false;
+            }
+        });
+
+        function checkReactionLadderHit() {
+            if (Math.abs(G.barX - CANVAS_W / 2) < G.zoneW / 2) {
+                sfx.score(); updateHUDScore(currentScore + 25); G.barSpeed = Math.min(9.5, G.barSpeed + 0.45);
+            } else triggerGameOver(currentScore);
+        }
+
+        function handleTouchDir(dir) {
+            if (activeGameId === 'snake') {
+                if (dir === 'UP') setSnakeDir(0, -1);
+                if (dir === 'DOWN') setSnakeDir(0, 1);
+                if (dir === 'LEFT') setSnakeDir(-1, 0);
+                if (dir === 'RIGHT') setSnakeDir(1, 0);
+            } else if (activeGameId === 'game2048') move2048(dir);
+        }
+
+        let touchStartX = 0, touchStartY = 0;
+        if (canvas) canvas.addEventListener('pointerdown', (e) => {
+            if (!isGameRunning || isGamePaused) return;
+            G.pointerHeld = true;
+            const rect = canvas.getBoundingClientRect();
+            const cx = (e.clientX - rect.left) * (CANVAS_W / rect.width);
+            const cy = (e.clientY - rect.top) * (CANVAS_H / rect.height);
+            touchStartX = e.clientX; touchStartY = e.clientY;
+
+            if (activeGameId === 'flappy') flappyJump();
+            else if (activeGameId === 'dino') dinoJump();
+            else if (activeGameId === 'stack') dropStackBlock();
+            else if (activeGameId === 'penalty') kickPenaltyToward(cx, cy);
+            else if (activeGameId === 'reaction_ladder') checkReactionLadderHit();
+            else if (activeGameId === 'wave_bounce') { G.ball.vy *= -1; sfx.jump(); }
+            else if (activeGameId === 'cloud_drift') { G.bird.vy = -5.5; sfx.jump(); }
+            else if (activeGameId === 'zen_garden') { G.ripples.push({ x: cx, y: cy, radius: 8, alpha: 0.9 }); playTone(260 + (cx / CANVAS_W) * 520, 'sine', 0.18, 0.06); }
+            else if (activeGameId === 'star_catcher') G.basketX = cx;
+            else if (activeGameId === 'basket_hoop' && !G.ball.flying) {
+                const dx = (cx - G.ball.x) * 0.025, dy = -11.5;
+                G.ball.vx = Math.max(-6, Math.min(6, dx)); G.ball.vy = dy; G.ball.flying = true; sfx.jump();
+            } else if (activeGameId === 'lantern_sky') {
+                for (let i = G.lanterns.length - 1; i >= 0; i--) {
+                    if (Math.hypot(cx - G.lanterns[i].x, cy - G.lanterns[i].y) < 34) { sfx.score(); updateHUDScore(currentScore + 15); G.lanterns.splice(i, 1); break; }
+                }
+            } else if (activeGameId === 'tide_pool') {
+                for (let i = 0; i < G.items.length; i++) {
+                    if (Math.hypot(cx - G.items[i].x, cy - G.items[i].y) < 34) { sfx.score(); updateHUDScore(currentScore + 10); G.items[i] = { x: 50 + Math.random() * (CANVAS_W - 100), y: 70 + Math.random() * (CANVAS_H - 120), icon: G.items[i].icon }; break; }
+                }
+            } else if (activeGameId === 'coin_dash') {
+                if (G.coin && Math.hypot(cx - G.coin.x, cy - G.coin.y) < G.coin.r + 10) { sfx.score(); updateHUDScore(currentScore + 20); spawnCoinDash(); }
+                else if (G.hazard && Math.hypot(cx - G.hazard.x, cy - G.hazard.y) < G.hazard.r + 8) triggerGameOver(currentScore);
+            } else if (activeGameId === 'color_mix') {
+                for (let i = G.orbs.length - 1; i >= 0; i--) {
+                    if (Math.hypot(cx - G.orbs[i].x, cy - G.orbs[i].y) < G.orbs[i].r + 8) { sfx.score(); updateHUDScore(currentScore + 10); G.orbs.splice(i, 1); break; }
+                }
+            } else if (activeGameId === 'mabar_pong') {
+                if (cy < CANVAS_H / 2) G.p1.x = cx - G.p1.w / 2;
+                else G.p2.x = cx - G.p2.w / 2;
+            } else if (activeGameId === 'whack') {
+                for (const h of G.holes) {
+                    if (h.type && Math.hypot(cx - h.x, cy - h.y) <= 44) {
+                        if (h.type === 'crab') { sfx.score(); updateHUDScore(currentScore + 10); }
+                        else { sfx.bomb(); G.lives--; if (G.lives <= 0) { triggerGameOver(currentScore); return; } }
+                        h.type = null; break;
+                    }
+                }
+            } else if (activeGameId === 'aim') {
+                if (G.target && Math.hypot(cx - G.target.x, cy - G.target.y) <= G.target.r + 8) { sfx.score(); updateHUDScore(currentScore + 15); spawnAimTarget(); }
+            } else if (activeGameId === 'bubble') {
+                for (let i = G.bubbles.length - 1; i >= 0; i--) {
+                    if (Math.hypot(cx - G.bubbles[i].x, cy - G.bubbles[i].y) <= G.bubbles[i].r + 8) { sfx.score(); updateHUDScore(currentScore + 10); G.bubbles.splice(i, 1); break; }
+                }
+            } else if (activeGameId === 'brick') G.paddle.x = cx - G.paddle.w / 2;
+            else if (activeGameId === 'meteor') G.ship.x = cx;
+            else if (activeGameId === 'gem_rain') G.catcher.x = cx - G.catcher.w / 2;
+        });
+
+        if (canvas) canvas.addEventListener('pointermove', (e) => {
+            if (!isGameRunning || isGamePaused) return;
+            const rect = canvas.getBoundingClientRect();
+            const cx = (e.clientX - rect.left) * (CANVAS_W / rect.width);
+            if (activeGameId === 'brick') G.paddle.x = cx - G.paddle.w / 2;
+            else if (activeGameId === 'meteor') G.ship.x = cx;
+            else if (activeGameId === 'gem_rain') G.catcher.x = cx - G.catcher.w / 2;
+            else if (activeGameId === 'star_catcher') G.basketX = cx;
+            else if (activeGameId === 'zen_garden' && G.pointerHeld) G.ripples.push({ x: cx, y: (e.clientY - rect.top) * (CANVAS_H / rect.height), radius: 6, alpha: 0.6 });
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            G.pointerHeld = false;
+            if (!isGameRunning || isGamePaused) return;
+            if (activeGameId !== 'snake' && activeGameId !== 'game2048') return;
+            const dx = e.clientX - touchStartX, dy = e.clientY - touchStartY;
+            if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
+            handleTouchDir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'RIGHT' : 'LEFT') : (dy > 0 ? 'DOWN' : 'UP'));
+        });
+
+        /* ==========================================================================
+           9. INITIALIZATION & LIVE SIMULATION TIMER
+           ========================================================================== */
+        window.onload = function () {
+            loadPlayerSession();
+            loadScores();
+            initSimulatedPlayers();
+            // Gently fluctuate simulated player counts up and down every 2.8s
+            setInterval(tickSimulatedPlayers, 2800);
+        };
+    </script>
+</body>
+</html>
